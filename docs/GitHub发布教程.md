@@ -1,0 +1,250 @@
+# GitMark 发布到 GitHub 全流程（新手版）
+
+> 目标：把你本地这份 GitMark 源码上传成一个公开仓库 `foraye7/gitmark`，并把 v1.250 的安装包发布成 **Release**，让别人可以直接下载。
+> 全程只需要 **Edge 浏览器**，会用一点点可选工具 GitHub Desktop。不需要记 git 命令。
+
+目录
+1. [上传前准备](#一上传前准备)
+2. [在网页上新建仓库](#二在网页上新建仓库)
+3. [上传项目文件](#三上传项目文件)
+4. [装修仓库首页](#四装修仓库首页)
+5. [发布 Releases 安装包](#五发布-releases-安装包)
+6. [以后怎么发新版本](#六以后怎么发新版本)
+7. [常见问题](#七常见问题)
+8. [本教程配图位置一览](#八本教程配图位置一览)
+
+---
+
+## 一、上传前准备
+
+### 1. 确认要传什么、不传什么
+
+项目根目录：`D:\WorkBuddy工作空间存储路径\spaces\2026_12_09_19-32-06\tabmark`
+
+| 内容 | 是否上传 | 说明 |
+| --- | --- | --- |
+| `src/` `images/` `_locales/` `tools/` | ✅ 上传 | 扩展本体（源码 + 图标 + 9 国语言 + 打包脚本） |
+| `manifest.json`、`README.md`、`安装说明-Edge.txt`、`package.json` | ✅ 上传 | 根目录必需文件 |
+| `docs/screenshots/` | ✅ 上传 | 介绍用的 12 张截图，README 会直接引用 |
+| `test/` | ✅ 上传（可选） | 自动化测试脚本，展示工程质量；不传也不影响安装 |
+| `dist/` | ❌ 不上传 | 里面是 3.3MB 的安装包，走 **Releases** 发布，不要塞进仓库 |
+| `test/shots/`、`test/.favicon-cache/` | ❌ 不上传 | 截图中间产物、图标缓存，已被 `.gitignore` 忽略 |
+| `node_modules/` | ❌ 不上传 | 依赖包，别人 `npm install` 自己装 |
+
+项目里已经有 `.gitignore`，把上面这些"不上传"的目录挡住了。总大小约 **9.8MB / 140 个文件**，不会超 GitHub 限制。
+
+> 为什么要分开放？仓库里放源码（方便别人看、改、提 issue），安装包放 Releases（方便普通人下载）。这是开源项目的通行做法，也是你以后每次发版最省事的方式。
+
+### 2. 检查 `manifest.json` 里的版本号
+
+打开 `manifest.json`，确认这一行是：
+
+```json
+"version": "1.250",
+```
+
+后面打 Release 的标签名（tag）要和它对上，别人下载才知道是哪个版本。
+
+### 3. 找到你的安装包
+
+`dist\GitMark-Edge-v1.250-拖拽安装.zip`（约 3.3MB）——第 5 步发布 Release 时要上传它。
+
+![GitMark 主界面](screenshots/01-hero.png)
+
+*▲ 配图 1：这就是你即将发布的 GitMark。仓库首页展示的第一张图就用这张 1920×1080 的主视觉。*
+
+---
+
+## 二、在网页上新建仓库
+
+1. 用 Edge 打开 <https://github.com>，确认右上角是你的头像（已登录 `foraye7`）。
+2. 右上角 **`+`** → **New repository**。
+3. 按下表填写：
+
+| 字段 | 填什么 |
+| --- | --- |
+| **Owner** | `foraye7` |
+| **Repository name** | `gitmark`（全小写，不要空格） |
+| **Description** | `基于书签的新标签页扩展，TabMark 二次开发 / A bookmark-powered new tab page for Edge & Chrome` |
+| **Public / Private** | 选 **Public**（想让别人看到、想当作品集就选公开） |
+| **Add a README file** | **不要勾**（我们本地已经有 README，勾了会多出一个空文件） |
+| **Add .gitignore / license** | 都选 **None**（`.gitignore` 我们本地已有；许可证见第七节说明） |
+
+4. 点绿色 **Create repository**。
+
+创建成功后，页面会显示一个"空仓库引导页"，上面有一行小字 **`uploading an existing file`**——下一步就从这里进去。
+
+> 记下仓库地址：`https://github.com/foraye7/gitmark`
+
+---
+
+## 三、上传项目文件
+
+两条路，选一条即可。
+
+### 路线 A：网页拖拽（最快，不用装任何东西）
+
+GitHub 网页一次拖拽建议 **不超过 100 个文件**，我们有 140 个，所以分 **两批**：
+
+**第一批（扩展本体 + 文档）：**
+
+1. 在仓库首页点 **`uploading an existing file`**（或 Add file → Upload files）。
+2. 打开资源管理器，进入 `tabmark` 文件夹，**只选中**这几项：`_locales`、`docs`、`images`、`src`、`tools`、`manifest.json`、`README.md`、`package.json`、`package-lock.json`、`安装说明-Edge.txt`、`.gitignore`。
+3. 把它们**拖进**网页中间的虚线框。等待进度条跑完（图标较多，约 1~2 分钟）。
+4. 在下方 **Commit changes** 输入框写：`feat: GitMark v1.250 首个公开版本`
+5. 点 **Commit changes**。
+
+**第二批（测试脚本，可选）：**
+
+1. 回到仓库首页 → **Add file** → **Upload files**。
+2. 选中 `test` 文件夹拖进去（会自动排除已被 `.gitignore` 忽略的 `shots/`、`.favicon-cache/`）。
+3. Commit 信息写：`test: 补充自动化测试`
+4. 点 **Commit changes**。
+
+> ⚠️ 拖拽时一定要**拖文件夹本身**，不要只拖文件夹里的文件，否则 GitHub 会把所有文件平铺到根目录，扩展就装不上了。
+
+### 路线 B：GitHub Desktop（更稳，以后更新也方便）
+
+1. 打开 <https://desktop.github.com/> 下载安装 GitHub Desktop，用 Edge 里同一个账号登录（Sign in with browser）。
+2. 菜单 **File → Add local repository**，选择 `tabmark` 文件夹。
+3. 若提示这不是仓库，点 **create a repository**，它会自动读取 `.gitignore` 并忽略 `dist/` 等目录。
+4. 左侧 **Summary** 填 `feat: GitMark v1.250 首个公开版本`，点 **Commit to main**。
+5. 点上方 **Publish repository**，**取消勾选** "Keep this code private"，仓库名填 `gitmark` → 发布。
+
+> 以后每次改完代码，Desktop 里会自动列出改动文件，写一句说明 → Commit → **Push origin**，比网页拖拽快得多。
+
+---
+
+## 四、装修仓库首页
+
+上传完成后，仓库首页会自动渲染你写好的 `README.md`（中英双语 + 截图）。再补三处门面：
+
+1. **About 区域**（首页右侧齿轮 ⚙）
+   - Description：`基于书签的新标签页扩展 · TabMark 二次开发`
+   - Website：可留空，或填你的说明文档链接
+   - **Topics** 依次添加：`browser-extension`、`new-tab-page`、`bookmarks`、`edge-extension`、`chrome-extension`、`manifest-v3`、`javascript`
+2. **Social preview**（同一齿轮面板里的 `Social preview`）
+   - 上传 `docs/screenshots/01-hero.png`。GitHub 会裁成 1280×640 的分享卡，别人在微信/推特发链接时显示的就是这张图。
+3. **确认图片能显示**：打开首页往下拉，看 README 里的截图是否正常渲染。若显示成破图，多半是路径写错——README 里必须用相对路径 `docs/screenshots/01-hero.png`。
+
+![侧栏书签搜索](screenshots/02-sidebar-search.png)
+
+*▲ 配图 2：README「界面预览」里的第二张图，用来说明侧栏书签搜索——按标题、网址、文件夹路径实时匹配，结果按文件夹分组。*
+
+![空白处右键新建书签](screenshots/04-new-bookmark-menu.png)
+
+*▲ 配图 3：README 中「我在上游基础上改了什么」表格的配图之一，重点展示你新增的「新建书签」入口。*
+
+---
+
+## 五、发布 Releases 安装包
+
+这一步就是"发布版本"，别人从这里下载能直接用的 zip。
+
+1. 进入仓库页面，右侧栏点 **Releases**（或直接访问 `https://github.com/foraye7/gitmark/releases`）。
+2. 点绿色按钮 **Draft a new release**。
+3. 按下面填写：
+
+| 字段 | 填什么 |
+| --- | --- |
+| **Choose a tag** | 输入 `v1.250`，然后点下方弹出的 **Create new tag: v1.250 on publish** |
+| **Target** | `main`（默认就是） |
+| **Release title** | `GitMark v1.250` |
+| **Describe this release** | 见下方模板 |
+| **Attach binaries** | 拖入 `dist\GitMark-Edge-v1.250-拖拽安装.zip` |
+| **Set as the latest release** | ✅ 勾上 |
+| **Pre-release** | 不勾 |
+
+4. 点 **Publish release**。
+
+**Describe this release 可以直接复制这段：**
+
+```markdown
+GitMark v1.250 —— 基于 Alanrk/TabMark-Bookmark-New-Tab（v1.245）的二次开发版本。
+
+## 新增
+- 空白处右键可直接「新建书签」，无需跳转浏览器书签管理器
+- 外观设置支持删除已上传的本地壁纸，删除当前壁纸时自动回落到默认背景
+
+## 改进
+- 全新 GitMark 品牌：侧栏、关于页、扩展图标、favicon 全部替换
+- 功能板块主题色由绿色改为 Logo 橙红 #f2542d（含深色模式）
+- 关于页显示当前版本号，并移除了上游的官网 / 社交 / 反馈入口
+- 欢迎语默认名称改为 GitMark
+- 赞赏页更换新赞赏码与赞赏列表地址
+
+## 移除
+- 删除「书签整理」功能
+
+## 安装
+下载 `GitMark-Edge-v1.250-拖拽安装.zip` → 解压 → 打开 `edge://extensions/` → 开启开发人员模式 → 把解压出的文件夹拖进页面。
+
+上游项目：https://github.com/Alanrk/TabMark-Bookmark-New-Tab
+```
+
+发布成功后，Releases 页面会出现：
+
+- 标题 `GitMark v1.250` + 标签 `v1.250`
+- 下面有 **Assets** 区，里面就是你的 zip（带下载次数统计）
+- README 里的 `[Releases](../../releases)` 链接现在能点进去了
+
+![设置 · 关于（显示版本号）](screenshots/09-settings-about.png)
+
+*▲ 配图 4：Release 说明里建议配这张「关于」页截图——它显示的版本号 1.250 和 Release 的 tag 一致，用户下载后可以自己核对装的是不是这个版本。*
+
+> 小技巧：Release 附件支持**后续追加**。以后 v1.251 发布时，如果 v1.250 的包要修，直接在旧 Release 点 **Edit** 补传即可，不用重发版本。
+
+---
+
+## 六、以后怎么发新版本
+
+假设你改完代码，版本升到 `1.251`：
+
+1. 改 `manifest.json` 的 `"version": "1.251"`；
+2. 重新打包：`python tools\package-edge.py`（会在 `dist\` 下生成 `GitMark-Edge-v1.251\` 和对应 zip，**旧版本不会被删**）；
+3. 更新 `README.md` 里的版本号与截图（如果界面有变化）；
+4. 提交代码：桌面版 → Commit → Push；或网页拖拽改动的文件；
+5. **新建一个 Release**：tag 填 `v1.251`，上传新的 zip，说明写清这版改了什么。
+
+> 你的规则是"新版本新建、不删旧版本"，这套流程天然满足：本地 `dist\` 保留所有历史包，GitHub 上每个 Release 也各自留档，用户想回退随时能下到旧版。
+
+---
+
+## 七、常见问题
+
+**Q1：拖拽上传时报 "Yowza, that's a big file" / 卡住不动？**
+网页上传单文件上限 25MB，单次建议 ≤100 个文件。我们的最大文件是 0.8MB 的截图，分两批拖就没事。真遇到大批量，改用 GitHub Desktop。
+
+**Q2：装扩展时报 "Manifest file is missing or unreadable"？**
+上传时目录层级被拍平了。正确结构是仓库根目录下**直接**有 `manifest.json`；如果它跑到了 `tabmark/manifest.json`，说明拖错了文件夹层级。
+
+**Q3：README 里的截图不显示？**
+路径必须相对于 README 所在位置：`docs/screenshots/01-hero.png`。文件名区分大小写，`01-Hero.png` 会 404。
+
+**Q4：要不要把 `dist/` 的 zip 也提交进仓库？**
+不建议。3.3MB 的二进制会一直留在 git 历史里，越攒越大。用 Releases 托管安装包，仓库只留源码。
+
+**Q5：许可证（LICENSE）怎么办？**
+上游仓库页面没有标注许可证文件。公开分发前请先确认上游的许可条款：如果上游是 MIT，就在本仓库加一个 MIT `LICENSE` 并保留 Alanrk 的版权行；如果上游没有许可证，严格来说默认保留所有权利，需要联系原作者确认后再分发。README 里已经写明"本项目为二次开发、保留原作者署名"。
+
+**Q6：二次开发会不会被认为抄袭？**
+不会，前提是写清楚来源。本项目的 README 开头就标注了「基于 Alanrk/TabMark-Bookmark-New-Tab 二次开发」，并单列了"我在上游基础上改了什么"8 条差异表，这既是诚实，也是你作品的价值所在。
+
+**Q7：想改成自己的仓库名/作者名？**
+`README.md` 里的 `@foraye7`、`foraye7/gitmark` 是占位，替换成你的即可；`manifest.json` 的 `name` 也可以再改。
+
+---
+
+## 八、本教程配图位置一览
+
+| 位置 | 图片 | 说明文字（可直接用） |
+| --- | --- | --- |
+| 第一节 准备 | `docs/screenshots/01-hero.png` | GitMark 主界面：打开新标签页就是你选定的书签文件夹 |
+| 第四节 装修仓库 | `docs/screenshots/02-sidebar-search.png` | 侧栏书签搜索：按标题 / 网址 / 文件夹路径实时匹配，结果分组 |
+| 第四节 装修仓库 | `docs/screenshots/04-new-bookmark-menu.png` | 空白处右键即可新建书签或书签文件夹（GitMark 新增） |
+| 第五节 Releases | `docs/screenshots/09-settings-about.png` | 关于页显示当前版本号，与 Release 标签一一对应 |
+| Release 说明（可选） | `docs/screenshots/05-new-bookmark-dialog.png` | 新建书签弹窗：填标题和网址，自动补全 https:// |
+| Release 说明（可选） | `docs/screenshots/07-move-to-folder.png` | 跨文件夹移动：可搜索的文件夹树 |
+| Release 说明（可选） | `docs/screenshots/08-settings-appearance.png` | 外观设置：本地壁纸可删除 |
+
+> 其他可用图：`03-sidebar-search-empty.png`（搜索空状态）、`06-bookmark-context-menu.png`（书签右键菜单）、`10-settings-donate.png`（赞赏页）、`hero-alt-light.png` / `hero-alt-sunset.png`（两个备用主视觉）。

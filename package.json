@@ -1,0 +1,17 @@
+{
+  "name": "gitmark-bookmark-new-tab",
+  "version": "1.250",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "GitMark - 基于书签的新标签页扩展",
+  "dependencies": {
+    "@heroicons/react": "^2.1.4",
+    "@heroicons/vue": "^2.1.4",
+    "tailwindcss": "^3.4.4"
+  }
+}

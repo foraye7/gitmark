@@ -2913,6 +2913,48 @@ body.tm-dragging {
   display: block;
 }
 
+/* 关于页：项目地址（可点击跳转） */
+.about-project-link {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--primary-color, #f2542d);
+  background-color: rgba(242, 84, 45, 0.08);
+  text-decoration: none;
+  word-break: normal;
+  overflow-wrap: normal;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* 地址整体不拆行：放得下就同一行，放不下整体移到下一行 */
+.about-project-link-label,
+.about-project-link-url {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.about-project-link:hover {
+  background-color: rgba(242, 84, 45, 0.16);
+  text-decoration: underline;
+}
+
+.about-project-link:focus-visible {
+  outline: 2px solid var(--primary-color, #f2542d);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .about-project-link {
+  color: #ffb199;
+  background-color: rgba(242, 84, 45, 0.18);
+}
+
+[data-theme="dark"] .about-project-link:hover {
+  background-color: rgba(242, 84, 45, 0.28);
+}
+
 #logo-image {
   width: 40px;
   height: 40px;

@@ -1,6 +1,6 @@
 # GitMark 发布到 GitHub 全流程（新手版）
 
-> 目标：把你本地这份 GitMark 源码上传成一个公开仓库 `foraye7/gitmark`，并把 v1.251 的安装包发布成 **Release**，让别人可以直接下载。
+> 目标：把你本地这份 GitMark 源码上传成一个公开仓库 `foraye7/gitmark`，并把 v1.252 的安装包发布成 **Release**，让别人可以直接下载。
 > 全程只需要 **Edge 浏览器**，会用一点点可选工具 GitHub Desktop。不需要记 git 命令。
 
 目录
@@ -40,14 +40,14 @@
 打开 `manifest.json`，确认这一行是：
 
 ```json
-"version": "1.251",
+"version": "1.252",
 ```
 
 后面打 Release 的标签名（tag）要和它对上，别人下载才知道是哪个版本。
 
 ### 3. 找到你的安装包
 
-`dist\GitMark-Edge-v1.251-拖拽安装.zip`（约 3.3MB）——第 5 步发布 Release 时要上传它。
+`dist\GitMark-Edge-v1.252-拖拽安装.zip`（约 3.3MB）——第 5 步发布 Release 时要上传它。
 
 ![GitMark 主界面](screenshots/01-hero.png)
 
@@ -91,7 +91,7 @@ GitHub 网页一次拖拽建议 **不超过 100 个文件**，我们有 140 个�
 1. 在仓库首页点 **`uploading an existing file`**（或 Add file → Upload files）。
 2. 打开资源管理器，进入 `tabmark` 文件夹，**只选中**这几项：`_locales`、`docs`、`images`、`src`、`tools`、`manifest.json`、`README.md`、`package.json`、`package-lock.json`、`安装说明-Edge.txt`、`.gitignore`。
 3. 把它们**拖进**网页中间的虚线框。等待进度条跑完（图标较多，约 1~2 分钟）。
-4. 在下方 **Commit changes** 输入框写：`feat: GitMark v1.251 首个公开版本`
+4. 在下方 **Commit changes** 输入框写：`feat: GitMark v1.252 首个公开版本`
 5. 点 **Commit changes**。
 
 **第二批（测试脚本，可选）：**
@@ -108,7 +108,7 @@ GitHub 网页一次拖拽建议 **不超过 100 个文件**，我们有 140 个�
 1. 打开 <https://desktop.github.com/> 下载安装 GitHub Desktop，用 Edge 里同一个账号登录（Sign in with browser）。
 2. 菜单 **File → Add local repository**，选择 `tabmark` 文件夹。
 3. 若提示这不是仓库，点 **create a repository**，它会自动读取 `.gitignore` 并忽略 `dist/` 等目录。
-4. 左侧 **Summary** 填 `feat: GitMark v1.251 首个公开版本`，点 **Commit to main**。
+4. 左侧 **Summary** 填 `feat: GitMark v1.252 首个公开版本`，点 **Commit to main**。
 5. 点上方 **Publish repository**，**取消勾选** "Keep this code private"，仓库名填 `gitmark` → 发布。
 
 > 以后每次改完代码，Desktop 里会自动列出改动文件，写一句说明 → Commit → **Push origin**，比网页拖拽快得多。
@@ -147,46 +147,45 @@ GitHub 网页一次拖拽建议 **不超过 100 个文件**，我们有 140 个�
 
 | 字段 | 填什么 |
 | --- | --- |
-| **Choose a tag** | 输入 `v1.251`，然后点下方弹出的 **Create new tag: v1.251 on publish** |
+| **Choose a tag** | 输入 `v1.252`，然后点下方弹出的 **Create new tag: v1.252 on publish** |
 | **Target** | `main`（默认就是） |
-| **Release title** | `GitMark v1.251` |
+| **Release title** | `GitMark v1.252` |
 | **Describe this release** | 见下方模板 |
-| **Attach binaries** | 拖入 `dist\GitMark-Edge-v1.251-拖拽安装.zip` |
+| **Attach binaries** | 拖入 `dist\GitMark-Edge-v1.252-拖拽安装.zip` |
 | **Set as the latest release** | ✅ 勾上 |
 | **Pre-release** | 不勾 |
 
 4. 点 **Publish release**。
 
-**Describe this release 可以直接复制这段（内容也存成了 `docs/release-notes-v1.251.md`，打开复制即可）：**
+**Describe this release 可以直接复制这段（内容也存成了 `docs/release-notes-v1.252.md`，打开复制即可）：**
 
 ```markdown
-GitMark v1.251
+GitMark v1.252
 
 ## 本次变更
-- 全项目品牌信息清理：界面文案、manifest、语言包、图标、安装说明中不再包含其它项目名与旧仓库地址
-- manifest 新增 author（foraye7）与 homepage_url（本仓库地址）
-- 欢迎语旧出厂默认名仅作兼容迁移，界面不展示
+- 关于页重写简介：GitMark是基于 Alanrk/TabMark-Bookmark-New-Tab 二创的一个简洁、高效的书签管理扩展，帮助您更好地组织和访问您的网络收藏。
+- 关于页简介下方新增「项目地址：https://github.com/foraye7/gitmark」，点击直接跳转到项目主页
+- 9 种语言包同步更新该简介与「项目地址」标签
 
-## 沿用 v1.250 的功能
+## 沿用 v1.251 的功能
 - 空白处右键「新建书签」，自动补全 https:// 并校验网址
 - 外观设置可删除已上传的本地壁纸
-- GitMark 品牌与橙红主题色 #f2542d，关于页显示版本号
-- 移除「书签整理」功能
+- GitMark 品牌与橙红主题色 #f2542d，关于页显示当前版本号
 - 侧栏书签搜索：标题 / 网址 / 文件夹路径模糊匹配
 
 ## 安装
-下载下方 `GitMark-Edge-v1.251-拖拽安装.zip` → 解压 → 打开 `edge://extensions/` → 开启开发人员模式 → 把解压出的文件夹拖进页面。
+下载下方 `GitMark-Edge-v1.252-拖拽安装.zip` → 解压 → 打开 `edge://extensions/` → 开启开发人员模式 → 把解压出的文件夹拖进页面。
 ```
 
 发布成功后，Releases 页面会出现：
 
-- 标题 `GitMark v1.251` + 标签 `v1.251`
+- 标题 `GitMark v1.252` + 标签 `v1.252`
 - 下面有 **Assets** 区，里面就是你的 zip（带下载次数统计）
 - README 里的 `[Releases](../../releases)` 链接现在能点进去了
 
 ![设置 · 关于（显示版本号）](screenshots/09-settings-about.png)
 
-*▲ 配图 4：Release 说明里建议配这张「关于」页截图——它显示的版本号 1.251 和 Release 的 tag 一致，用户下载后可以自己核对装的是不是这个版本。*
+*▲ 配图 4：Release 说明里建议配这张「关于」页截图——它显示的版本号 1.252 和 Release 的 tag 一致，用户下载后可以自己核对装的是不是这个版本。*
 
 > 小技巧：Release 附件支持**后续追加**。以后新版发布时，如果 旧版的包要修，直接在旧 Release 点 **Edit** 补传即可，不用重发版本。
 
@@ -194,13 +193,13 @@ GitMark v1.251
 
 ## 六、以后怎么发新版本
 
-假设你改完代码，版本升到 `1.252`：
+假设你改完代码，版本升到 `1.253`：
 
-1. 改 `manifest.json` 的 `"version": "1.252"`；
-2. 重新打包：`python tools\package-edge.py`（会在 `dist\` 下生成 `GitMark-Edge-v1.252\` 和对应 zip，**旧版本不会被删**）；
+1. 改 `manifest.json` 的 `"version": "1.253"`；
+2. 重新打包：`python tools\package-edge.py`（会在 `dist\` 下生成 `GitMark-Edge-v1.253\` 和对应 zip，**旧版本不会被删**）；
 3. 更新 `README.md` 里的版本号与截图（如果界面有变化）；
 4. 提交代码：桌面版 → Commit → Push；或网页拖拽改动的文件；
-5. **新建一个 Release**：tag 填 `v1.252`，上传新的 zip，说明写清这版改了什么。
+5. **新建一个 Release**：tag 填 `v1.253`，上传新的 zip，说明写清这版改了什么。
 
 > 你的规则是"新版本新建、不删旧版本"，这套流程天然满足：本地 `dist\` 保留所有历史包，GitHub 上每个 Release 也各自留档，用户想回退随时能下到旧版。
 

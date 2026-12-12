@@ -343,6 +343,14 @@
         "message": "GitMark について",
         "description": "概要ページのタイトル"
     },
+    "aboutDescription": {
+        "message": "GitMark は Alanrk/TabMark-Bookmark-New-Tab をベースにした、シンプルで効率的なブックマーク管理拡張機能です。保存したサイトをより上手に整理し、すぐにアクセスできます。",
+        "description": "About page description"
+    },
+    "aboutProjectLabel": {
+        "message": "プロジェクト：",
+        "description": "Label before the project URL on the About page"
+    },
     "contactUs": {
         "message": "お問い合わせ",
         "description": "連絡先リンク"

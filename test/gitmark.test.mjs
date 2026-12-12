@@ -82,7 +82,7 @@ async function main() {
     };
   })()`);
   check('manifest 名称改为 GitMark', brand.manifestName && brand.manifestName.includes('GitMark'), brand.manifestName);
-  check('manifest 版本为 1.251', brand.version === '1.251', brand.version);
+  check('manifest 版本为 1.252', brand.version === '1.252', brand.version);
   check('侧栏标题改为 GitMark', brand.sidebarTitle === 'GitMark', brand.sidebarTitle);
   check('侧栏 logo 换成提供的 GitMark 图标', (brand.sidebarLogoSrc || '').includes('gitmark-icon'), brand.sidebarLogoSrc);
   check('欢迎语默认称呼为 GitMark', brand.welcome.includes('GitMark'), brand.welcome);
@@ -122,13 +122,27 @@ async function main() {
       hasOfficial: /official|官网/i.test(aboutContent.innerText),
       donateHref: (donate.querySelector('.donate-list-button') || {}).href || '',
       qrcodeSrc: (donate.querySelector('.donate-qrcode') || {}).getAttribute('src') || '',
+      descriptionText: (aboutContent.querySelector('.about-description') || {}).textContent || '',
+      projectLink: (() => {
+        const a = aboutContent.querySelector('.about-project-link');
+        return a ? { href: a.getAttribute('href'), target: a.getAttribute('target'), text: a.textContent.trim() } : null;
+      })(),
       hasCleanupTab: !!document.querySelector('[data-tab="bookmark-management"]')
     };
   })()`);
-  check('关于页版本号正确显示', /1\.251/.test(about.versionText), about.versionText);
+  check('关于页版本号正确显示', /1\.252/.test(about.versionText), about.versionText);
   check('关于页 logo 换成完整 GitMark 字标', (about.logoImg || '').includes('gitmark-logo'), about.logoImg);
   check('关于页删除了 Twitter/邮箱/反馈/官网等外链',
-    about.links === 0 && !about.hasTwitterText && !about.hasEmail && !about.hasOfficial, about);
+    !about.hasTwitterText && !about.hasEmail && !about.hasOfficial, about);
+  check('关于页只保留项目地址一个链接', about.links === 1, about.links);
+  check('项目地址指向 foraye7/gitmark 并在新窗口打开',
+    !!about.projectLink
+      && about.projectLink.href === 'https://github.com/foraye7/gitmark'
+      && about.projectLink.target === '_blank',
+    about.projectLink);
+  check('关于页简介写明是上游二创',
+    /二创/.test(about.descriptionText || '') && /Alanrk\/TabMark-Bookmark-New-Tab/.test(about.descriptionText || ''),
+    (about.descriptionText || '').slice(0, 40));
   check('赞赏列表链接改为 kdocs',
     about.donateHref === 'https://www.kdocs.cn/l/cfZiFhoPf3nu', about.donateHref);
   check('赞赏二维码图片已替换', (about.qrcodeSrc || '').includes('wechat-donate'), about.qrcodeSrc);

@@ -303,6 +303,14 @@
         "message": "À propos de GitMark",
         "description": "Titre de la page À propos"
     },
+    "aboutDescription": {
+        "message": "GitMark est une extension de gestion de favoris simple et efficace, basée sur Alanrk/TabMark-Bookmark-New-Tab, qui vous aide à mieux organiser et retrouver vos sites enregistrés.",
+        "description": "About page description"
+    },
+    "aboutProjectLabel": {
+        "message": "Projet : ",
+        "description": "Label before the project URL on the About page"
+    },
     "contactUs": {
         "message": "Contactez-nous",
         "description": "Lien de contact"

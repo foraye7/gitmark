@@ -328,8 +328,12 @@
         "description": "Title for About GitMark"
     },
     "aboutDescription": {
-        "message": "GitMark is a clean and efficient bookmark management extension that helps you better organize and access your web collections.",
+        "message": "GitMark is a streamlined, efficient bookmark manager built on Alanrk/TabMark-Bookmark-New-Tab, helping you organize and reach your saved sites more easily.",
         "description": "Description for About GitMark"
+    },
+    "aboutProjectLabel": {
+        "message": "Project: ",
+        "description": "Label before the project URL on the About page"
     },
     "sourceCode": {
         "message": "Source Code",

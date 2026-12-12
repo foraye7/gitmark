@@ -343,6 +343,14 @@
         "message": "關於 GitMark",
         "description": "關於頁面標題"
     },
+    "aboutDescription": {
+        "message": "GitMark 是基於 Alanrk/TabMark-Bookmark-New-Tab 二創的一個簡潔、高效的書籤管理擴充功能，幫助您更好地組織和存取您的網路收藏。",
+        "description": "About page description"
+    },
+    "aboutProjectLabel": {
+        "message": "專案位址：",
+        "description": "Label before the project URL on the About page"
+    },
     "contactUs": {
         "message": "聯絡我們",
         "description": "聯絡連結"

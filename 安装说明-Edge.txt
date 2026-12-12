@@ -1,4 +1,4 @@
-GitMark v1.251（Edge 安装说明）
+GitMark v1.252（Edge 安装说明）
 ================================
 
 GitMark 是一个独立的书签管理新标签页扩展：把你的浏览器收藏夹变成新标签页的主界面，
@@ -34,15 +34,16 @@ GitMark 是一个独立的书签管理新标签页扩展：把你的浏览器收
   请先在 edge://extensions/ 里把旧的「停用」或「删除」，只保留这一份。
 - Edge 每次启动可能提示"停用开发人员模式扩展"，点 × 忽略即可。
 
-二、v1.251 变更
+二、v1.252 变更
 ---------------
-1. 品牌信息清理
-   - 全项目再次清查：界面文案、manifest、语言包、图标、安装说明中不再包含
-     上游项目名与其仓库地址。
-   - manifest 增加 author（foraye7）与 homepage_url（本仓库地址）。
-   - 欢迎语的旧出厂默认名迁移逻辑保留，但仅作为兼容处理，界面任何位置不展示。
+1. 关于页
+   - 简介改为：「GitMark是基于 Alanrk/TabMark-Bookmark-New-Tab 二创的一个简洁、
+     高效的书签管理扩展，帮助您更好地组织和访问您的网络收藏。」
+   - 简介下方新增「项目地址：https://github.com/foraye7/gitmark」，可直接点击
+     跳转到项目主页（新窗口打开）。
+   - 9 种语言包同步更新。
 
-2. 保留 v1.250 的全部改动
+2. 保留此前版本的全部改动
    - 空白处右键「新建书签」（自动补 https://、URL 校验、创建后高亮定位）。
    - 外观设置可删除已上传的本地壁纸（删除当前壁纸自动回落默认背景）。
    - GitMark 品牌与橙红主题色（#f2542d）、关于页显示版本号。
@@ -60,7 +61,7 @@ GitMark 是一个独立的书签管理新标签页扩展：把你的浏览器收
 
 四、版本与项目主页
 ------------------
-- 本版版本号：1.251
+- 本版版本号：1.252
 - 项目主页：https://github.com/foraye7/gitmark
 - 主要修改文件：manifest.json、README.md、src/index.html、src/sidepanel.html、
   src/script.js、src/settings.js、src/wallpaper.js、src/welcome.js、src/styles.css、

@@ -343,6 +343,14 @@
         "message": "GitMark 정보",
         "description": "정보 페이지 제목"
     },
+    "aboutDescription": {
+        "message": "GitMark는 Alanrk/TabMark-Bookmark-New-Tab를 기반으로 만든 간결하고 효율적인 북마크 관리 확장 프로그램으로, 저장한 사이트를 더 잘 정리하고 빠르게 열 수 있게 도와줍니다.",
+        "description": "About page description"
+    },
+    "aboutProjectLabel": {
+        "message": "프로젝트: ",
+        "description": "Label before the project URL on the About page"
+    },
     "contactUs": {
         "message": "문의하기",
         "description": "연락처 링크"

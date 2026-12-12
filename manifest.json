@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GitMark - 书签管理新标签页",
-  "version": "1.251",
+  "version": "1.252",
   "description": "__MSG_extDescription__",
   "author": "foraye7",
   "homepage_url": "https://github.com/foraye7/gitmark",

@@ -331,6 +331,14 @@
         "message": "Über GitMark",
         "description": "Titel der Über-Seite"
     },
+    "aboutDescription": {
+        "message": "GitMark ist eine schlanke, effiziente Lesezeichen-Erweiterung auf Basis von Alanrk/TabMark-Bookmark-New-Tab, mit der Sie Ihre gespeicherten Seiten besser organisieren und schneller erreichen.",
+        "description": "About page description"
+    },
+    "aboutProjectLabel": {
+        "message": "Projekt: ",
+        "description": "Label before the project URL on the About page"
+    },
     "contactUs": {
         "message": "Kontaktieren Sie uns",
         "description": "Kontakt-Link"

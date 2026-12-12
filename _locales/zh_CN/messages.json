@@ -353,8 +353,12 @@
         "description": "关于 GitMark 的标题"
     },
     "aboutDescription": {
-        "message": "GitMark 是一个简洁、高效的书签管理扩展，帮助您更好地组织和访问您的网络收藏。",
+        "message": "GitMark是基于 Alanrk/TabMark-Bookmark-New-Tab 二创的一个简洁、高效的书签管理扩展，帮助您更好地组织和访问您的网络收藏。",
         "description": "关于 GitMark 的描述"
+    },
+    "aboutProjectLabel": {
+        "message": "项目地址：",
+        "description": "Label before the project URL on the About page"
     },
     "sourceCode": {
         "message": "源代码",

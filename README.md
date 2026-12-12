@@ -8,7 +8,7 @@
 
 基于开源项目 [Alanrk/TabMark-Bookmark-New-Tab](https://github.com/Alanrk/TabMark-Bookmark-New-Tab) 二次开发
 
-`版本 1.250` · `Edge / Chrome` · `Manifest V3`
+`版本 1.251` · `Edge / Chrome` · `Manifest V3`
 
 [中文](#中文) · [English](#english)
 
@@ -30,7 +30,7 @@ GitMark 是一个**浏览器新标签页扩展**：它不复刻任何云端书�
 
 GitMark **不是从零开始的项目**。它的基础来自 **Alanrk/TabMark-Bookmark-New-Tab**——一个同样基于书签的新标签页扩展，书签即主页、侧边栏文件夹树、拖拽排序、多引擎搜索、悬浮球这些核心能力都来自上游。
 
-我在上游 v1.245 的基础上做了**品牌重构 + 功能增删**，形成现在这个独立仓库 GitMark v1.250：换了整套品牌标识与配色，补上了两处长期缺失的交互（新建书签、删除壁纸），删掉了不需要的模块，并把所有官方链接收敛到这个仓库。
+我在上游 v1.245 的基础上做了**品牌重构 + 功能增删**，形成现在这个独立仓库 GitMark（当前 v1.251）：换了整套品牌标识与配色，补上了两处长期缺失的交互（新建书签、删除壁纸），删掉了不需要的模块，并把所有官方链接收敛到这个仓库。
 
 > 上游项目：<https://github.com/Alanrk/TabMark-Bookmark-New-Tab>
 > 上游作者：Alanrk。感谢原作者把这样一套成熟的书签新标签页开源出来。
@@ -87,16 +87,25 @@ GitMark **不是从零开始的项目**。它的基础来自 **Alanrk/TabMark-Bo
 
 ### 安装（开发者模式）
 
-1. 到 [Releases](../../releases) 下载最新 `GitMark-Edge-v1.250-拖拽安装.zip` 并解压；
+1. 到 [Releases](../../releases) 下载最新 `GitMark-Edge-v1.251-拖拽安装.zip` 并解压；
 2. 打开 `edge://extensions/`（Chrome 为 `chrome://extensions/`），开启「开发人员模式」；
 3. 把解压出来的、**直接包含 `manifest.json`** 的那个文件夹拖进扩展页面；或点「加载解压缩的扩展」选择它；
 4. 新建标签页即可使用。
 
 > 每次发版都会生成新的版本目录与压缩包，旧版本不删除，方便随时回退对比。
 
+### 版本历史
+
+| 版本 | 变更 |
+|---|---|
+| **1.251** | 全项目品牌信息清理：界面文案、manifest、语言包、安装说明中不再包含上游项目名与旧仓库地址；manifest 补充 `author` 与 `homepage_url` |
+| 1.250 | 首个 GitMark 版本：新增「新建书签」与「删除本地壁纸」，重构品牌与橙红主题色，移除「书签整理」 |
+
+> 每次发版（版本历史见上表）都会生成新的版本目录与压缩包，旧版本不删除，方便随时回退对比。
+
 ### 版本
 
-当前版本 **1.250**（以 `manifest.json` 为准），对应上游 v1.245。
+当前版本 **1.251**（以 `manifest.json` 为准），上游基线 v1.245。
 
 ### 致谢与许可
 
@@ -118,7 +127,7 @@ Powered by the native `chrome.bookmarks` API, GitMark stays in sync with your br
 
 GitMark is **not a from-scratch project**. It is a **derivative work based on [Alanrk/TabMark-Bookmark-New-Tab](https://github.com/Alanrk/TabMark-Bookmark-New-Tab)**. The core capabilities — bookmarks-as-homepage, sidebar folder tree, drag & drop ordering, multi-engine search, the floating ball — all come from the upstream project.
 
-Starting from upstream v1.245, I rebuilt the branding and adjusted the feature set to create this independent repository, GitMark v1.250: a full brand identity and accent colour, two long-missing interactions (create bookmark, delete wallpaper), removal of a module I didn't need, and all official links consolidated here.
+Starting from upstream v1.245, I rebuilt the branding and adjusted the feature set to create this independent repository, GitMark (currently v1.251): a full brand identity and accent colour, two long-missing interactions (create bookmark, delete wallpaper), removal of a module I didn't need, and all official links consolidated here.
 
 > Upstream: <https://github.com/Alanrk/TabMark-Bookmark-New-Tab> — thanks to Alanrk for open-sourcing such a mature bookmark new tab page.
 
@@ -157,7 +166,7 @@ More: [empty search state](docs/screenshots/03-sidebar-search-empty.png), [bookm
 
 ### Installation (developer mode)
 
-1. Download and unzip the latest `GitMark-Edge-v1.250-拖拽安装.zip` from [Releases](../../releases);
+1. Download and unzip the latest `GitMark-Edge-v1.251-拖拽安装.zip` from [Releases](../../releases);
 2. Open `edge://extensions/` (or `chrome://extensions/`) and enable **Developer mode**;
 3. Drag the unzipped folder that **directly contains `manifest.json`** into the page, or click *Load unpacked* and select it;
 4. Open a new tab.
@@ -166,7 +175,7 @@ More: [empty search state](docs/screenshots/03-sidebar-search-empty.png), [bookm
 
 ### Version
 
-**1.250**, based on upstream v1.245. See `manifest.json`.
+**1.251**, upstream baseline v1.245. See `manifest.json`.
 
 ### Credits & license
 

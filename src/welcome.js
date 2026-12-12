@@ -1,6 +1,8 @@
-// [GitMark] 默认称呼改为 GitMark；旧版默认名自动迁移
+// [GitMark] 默认称呼为 GitMark；仅当本地存的是早期版本的出厂默认名时，回落到 GitMark
+// （用户自己改过的名字不受影响，这两项只是历史出厂值，界面任何位置都不会出现）
+const LEGACY_DEFAULT_NAMES = ['Sowhale'];
 let userName = localStorage.getItem('userName') || 'GitMark';
-if (userName === 'Sowhale') {
+if (LEGACY_DEFAULT_NAMES.includes(userName)) {
   userName = 'GitMark';
   localStorage.setItem('userName', userName);
 }

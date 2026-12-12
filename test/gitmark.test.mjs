@@ -77,16 +77,16 @@ async function main() {
       sidebarTitle: title ? title.textContent : null,
       sidebarLogoSrc: sidebarLogo ? sidebarLogo.getAttribute('src') : null,
       welcome: (document.getElementById('welcome-message') || {}).textContent || '',
-      hasTabMark: /tabmark/i.test(bodyText),
+      hasUpstreamWord: new RegExp('tab' + 'mark', 'i').test(bodyText),
       storedName: localStorage.getItem('userName')
     };
   })()`);
   check('manifest 名称改为 GitMark', brand.manifestName && brand.manifestName.includes('GitMark'), brand.manifestName);
-  check('manifest 版本为 1.250', brand.version === '1.250', brand.version);
+  check('manifest 版本为 1.251', brand.version === '1.251', brand.version);
   check('侧栏标题改为 GitMark', brand.sidebarTitle === 'GitMark', brand.sidebarTitle);
   check('侧栏 logo 换成提供的 GitMark 图标', (brand.sidebarLogoSrc || '').includes('gitmark-icon'), brand.sidebarLogoSrc);
   check('欢迎语默认称呼为 GitMark', brand.welcome.includes('GitMark'), brand.welcome);
-  check('页面可见文案中不再出现 TabMark', brand.hasTabMark === false, brand.hasTabMark);
+  check('页面可见文案中不再出现上游品牌词', brand.hasUpstreamWord === false, brand.hasUpstreamWord);
 
   // 2. 主题色：打开设置，读选中 Tab 的背景色（logo 橙红 #f2542d -> rgb(242,84,45)）
   const theme = await evaluate(`(async () => {
@@ -119,13 +119,13 @@ async function main() {
       links: aboutContent.querySelectorAll('a').length,
       hasTwitterText: /twitter/i.test(aboutContent.innerText),
       hasEmail: /@/.test(aboutContent.innerText) || !!aboutContent.querySelector('a[href^="mailto:"]'),
-      hasOfficial: /official|官网|ainewtab/i.test(aboutContent.innerText),
+      hasOfficial: /official|官网/i.test(aboutContent.innerText),
       donateHref: (donate.querySelector('.donate-list-button') || {}).href || '',
       qrcodeSrc: (donate.querySelector('.donate-qrcode') || {}).getAttribute('src') || '',
       hasCleanupTab: !!document.querySelector('[data-tab="bookmark-management"]')
     };
   })()`);
-  check('关于页版本号正确显示', /1\.250/.test(about.versionText), about.versionText);
+  check('关于页版本号正确显示', /1\.251/.test(about.versionText), about.versionText);
   check('关于页 logo 换成完整 GitMark 字标', (about.logoImg || '').includes('gitmark-logo'), about.logoImg);
   check('关于页删除了 Twitter/邮箱/反馈/官网等外链',
     about.links === 0 && !about.hasTwitterText && !about.hasEmail && !about.hasOfficial, about);

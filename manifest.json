@@ -1,8 +1,10 @@
 {
   "manifest_version": 3,
   "name": "GitMark - 书签管理新标签页",
-  "version": "1.250",
+  "version": "1.251",
   "description": "__MSG_extDescription__",
+  "author": "foraye7",
+  "homepage_url": "https://github.com/foraye7/gitmark",
   "default_locale": "en",
   "chrome_url_overrides": {
     "newtab": "src/index.html"

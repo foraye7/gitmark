@@ -3,6 +3,11 @@
 > 目标：把你本地这份 GitMark 源码上传成一个公开仓库 `foraye7/gitmark`，并把 v1.252 的安装包发布成 **Release**，让别人可以直接下载。
 > 全程只需要 **Edge 浏览器**，会用一点点可选工具 GitHub Desktop。不需要记 git 命令。
 
+> **本地已经准备好了**：项目已经是一个 git 仓库（3 次提交 + `v1.250`/`v1.251`/`v1.252` 三个标签），
+> remote 指向 `https://github.com/foraye7/gitmark`，`.gitignore` 已排除 `dist/`、`node_modules/`、截图缓存。
+> 也就是说——**你只要在网页上建一个空仓库，剩下的 `git push` 一步就能完成**。
+> 本教程既适用于"网页手动上传"，也适用于"让我直接推送"。
+
 目录
 1. [上传前准备](#一上传前准备)
 2. [在网页上新建仓库](#二在网页上新建仓库)
@@ -31,7 +36,26 @@
 | `test/shots/`、`test/.favicon-cache/` | ❌ 不上传 | 截图中间产物、图标缓存，已被 `.gitignore` 忽略 |
 | `node_modules/` | ❌ 不上传 | 依赖包，别人 `npm install` 自己装 |
 
-项目里已经有 `.gitignore`，把上面这些"不上传"的目录挡住了。总大小约 **9.8MB / 140 个文件**，不会超 GitHub 限制。
+项目里已经有 `.gitignore`，把上面这些"不上传"的目录挡住了。当前仓库实际会推送 **144 个文件 / 9.79MB**，远低于 GitHub 限制（单文件 100MB、仓库建议 1GB 内）。
+
+实际会被上传的目录结构（`git ls-files` 的真实结果）：
+
+```
+gitmark/
+├── manifest.json              ← 扩展清单，必须在这一层
+├── README.md                  ← 首页介绍（中英双语）
+├── 安装说明-Edge.txt
+├── package.json / package-lock.json
+├── .gitignore
+├── src/          27 个文件     ← 页面、脚本、样式
+├── images/       72 个文件     ← 图标、壁纸、搜索引擎 logo
+├── _locales/      9 个文件     ← 9 种语言包
+├── tools/         2 个文件     ← 打包脚本
+├── test/         12 个文件     ← 自动化测试
+└── docs/         15 个文件     ← 发布教程、版本说明、12 张官方截图
+```
+
+> 注意：`dist/`（安装包）**不在**这个列表里 —— 它走第 5 节的 Releases 发布。
 
 > 为什么要分开放？仓库里放源码（方便别人看、改、提 issue），安装包放 Releases（方便普通人下载）。这是开源项目的通行做法，也是你以后每次发版最省事的方式。
 
@@ -65,7 +89,7 @@
 | --- | --- |
 | **Owner** | `foraye7` |
 | **Repository name** | `gitmark`（全小写，不要空格） |
-| **Description** | `基于书签的新标签页扩展，TabMark 二次开发 / A bookmark-powered new tab page for Edge & Chrome` |
+| **Description** | `基于书签的新标签页扩展（Alanrk/TabMark-Bookmark-New-Tab 二创）· A bookmark-powered new tab page for Edge & Chrome` |
 | **Public / Private** | 选 **Public**（想让别人看到、想当作品集就选公开） |
 | **Add a README file** | **不要勾**（我们本地已经有 README，勾了会多出一个空文件） |
 | **Add .gitignore / license** | 都选 **None**（`.gitignore` 我们本地已有；许可证见第七节说明） |
@@ -113,6 +137,19 @@ GitHub 网页一次拖拽建议 **不超过 100 个文件**，我们有 140 个�
 
 > 以后每次改完代码，Desktop 里会自动列出改动文件，写一句说明 → Commit → **Push origin**，比网页拖拽快得多。
 
+### 路线 C：一条命令推送（当前项目的状态，最省事）
+
+因为本地已经是完整的 git 仓库，建好空仓库后只需两条命令（也可以直接让我执行）：
+
+```bash
+git push -u origin main     # 推送代码（144 个文件）
+git push origin v1.252      # 推送版本标签，Release 里就能直接选到这个 tag
+```
+
+推送时 Edge 会弹一次 GitHub 授权页（Git Credential Manager），点 **Authorize** / 允许即可，之后本机就记住凭据了。
+
+> 注意：仓库一定要先建好（哪怕是个空仓库），`git push` 才会成功；仓库不存在时 GitHub 会返回 404。
+
 ---
 
 ## 四、装修仓库首页
@@ -133,7 +170,7 @@ GitHub 网页一次拖拽建议 **不超过 100 个文件**，我们有 140 个�
 
 ![空白处右键新建书签](screenshots/04-new-bookmark-menu.png)
 
-*▲ 配图 3：README 中「我在上游基础上改了什么」表格的配图之一，重点展示你新增的「新建书签」入口。*
+*▲ 配图 3：README「我在上游基础上新增的功能」表格的配图，重点展示你新增的「新建书签」入口（上游只有"新建文件夹"）。*
 
 ---
 
@@ -223,7 +260,7 @@ GitMark v1.252
 上游仓库页面没有标注许可证文件。公开分发前请先确认上游的许可条款：如果上游是 MIT，就在本仓库加一个 MIT `LICENSE` 并保留 Alanrk 的版权行；如果上游没有许可证，严格来说默认保留所有权利，需要联系原作者确认后再分发。README 里已经写明"本项目为二次开发、保留原作者署名"。
 
 **Q6：二次开发会不会被认为抄袭？**
-不会，前提是写清楚来源。本项目的 README 开头就标注了「基于 Alanrk/TabMark-Bookmark-New-Tab 二次开发」，并单列了"我在上游基础上改了什么"8 条差异表，这既是诚实，也是你作品的价值所在。
+不会，前提是写清楚来源。本项目的 README 开头就标注了「基于 Alanrk/TabMark-Bookmark-New-Tab 二次开发」，并把二创的 3 个新功能单独列成表（侧栏书签搜索 / 空白处右键新建书签 / 本地壁纸可删除）。这既是诚实，也是你作品的价值所在。
 
 **Q7：想改成自己的仓库名/作者名？**
 `README.md` 里的 `@foraye7`、`foraye7/gitmark` 是占位，替换成你的即可；`manifest.json` 的 `name` 也可以再改。

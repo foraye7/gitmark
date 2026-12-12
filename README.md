@@ -101,7 +101,7 @@ GitMark 是基于 **Alanrk/TabMark-Bookmark-New-Tab** 的二次开发（二创�
 
 ### 六、安装（开发者模式）
 
-1. 到 [Releases](../../releases) 下载最新 `GitMark-Edge-v1.252-拖拽安装.zip` 并解压；
+1. 到 [Releases](../../releases) 下载最新 `GitMark-Edge-v1.252.zip` 并解压（本地打包产物名为 `GitMark-Edge-v1.252-拖拽安装.zip`，内容相同）；
 2. 打开 `edge://extensions/`（Chrome 为 `chrome://extensions/`），开启「开发人员模式」；
 3. 把解压出来的、**直接包含 `manifest.json`** 的那个文件夹拖进扩展页面；或点「加载解压缩的扩展」选择它；
 4. 新建标签页即可使用。
@@ -201,7 +201,7 @@ Brand name / icon / favicon, accent colour changed from green to orange-red `#f2
 
 ### Installation (developer mode)
 
-1. Download and unzip the latest `GitMark-Edge-v1.252-拖拽安装.zip` from [Releases](../../releases);
+1. Download and unzip the latest `GitMark-Edge-v1.252.zip` from [Releases](../../releases);
 2. Open `edge://extensions/` (or `chrome://extensions/`) and enable **Developer mode**;
 3. Drag the unzipped folder that **directly contains `manifest.json`** into the page, or click *Load unpacked*;
 4. Open a new tab.

@@ -1,6 +1,7 @@
 # GitMark 发布到 GitHub 全流程（新手版）
 
 > 目标：把你本地这份 GitMark 源码上传成一个公开仓库 `foraye7/gitmark`，并把 v1.252 的安装包发布成 **Release**，让别人可以直接下载。
+> 现状：**这套流程已经跑完了一遍**，仓库 https://github.com/foraye7/gitmark 、Release v1.252、附件 `GitMark-Edge-v1.252.zip` 都已上线。下面是可复用的完整步骤。
 > 全程只需要 **Edge 浏览器**，会用一点点可选工具 GitHub Desktop。不需要记 git 命令。
 
 > **本地已经准备好了**：项目已经是一个 git 仓库（3 次提交 + `v1.250`/`v1.251`/`v1.252` 三个标签），
@@ -188,9 +189,13 @@ git push origin v1.252      # 推送版本标签，Release 里就能直接选到
 | **Target** | `main`（默认就是） |
 | **Release title** | `GitMark v1.252` |
 | **Describe this release** | 见下方模板 |
-| **Attach binaries** | 拖入 `dist\GitMark-Edge-v1.252-拖拽安装.zip` |
+| **Attach binaries** | 拖入 `dist\GitMark-Edge-v1.252-拖拽安装.zip`（建议先改名为纯英文 `GitMark-Edge-v1.252.zip`，原因见下方提示） |
 | **Set as the latest release** | ✅ 勾上 |
 | **Pre-release** | 不勾 |
+
+> **⚠️ 文件名小坑**：GitHub 会丢弃附件名里的中文，`GitMark-Edge-v1.252-拖拽安装.zip` 上传后会变成
+> `GitMark-Edge-v1.252-.zip`（中间硬生生少了一段，很难看）。上传前把文件名改成纯英文
+> `GitMark-Edge-v1.252.zip` 再拖进去，就没有这个问题。本仓库 v1.252 的附件已经按这个规则处理。
 
 4. 点 **Publish release**。
 
@@ -237,6 +242,13 @@ GitMark v1.252
 3. 更新 `README.md` 里的版本号与截图（如果界面有变化）；
 4. 提交代码：桌面版 → Commit → Push；或网页拖拽改动的文件；
 5. **新建一个 Release**：tag 填 `v1.253`，上传新的 zip，说明写清这版改了什么。
+
+> 也可以一条命令搞定（仓库里带了脚本，会读 `manifest.json` 的版本号、`docs/release-notes-v<版本>.md` 的说明、`dist/` 里的 zip）：
+> ```bash
+> python tools/package-edge.py       # 打包
+> node   tools/create-release.mjs    # 建 Release + 上传附件
+> ```
+> 脚本会把附件名转成纯英文（`GitMark-Edge-v1.253.zip`），避免中文被 GitHub 丢弃。
 
 > 你的规则是"新版本新建、不删旧版本"，这套流程天然满足：本地 `dist\` 保留所有历史包，GitHub 上每个 Release 也各自留档，用户想回退随时能下到旧版。
 

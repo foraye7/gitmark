@@ -191,6 +191,10 @@ try {
         await chrome.bookmarks.create({ parentId: nf.id, title, url });
       }
     }
+    // 根目录下留几条「未分类」书签，用于演示未分类归档
+    for (const [title, url] of [['GitHub Trending', 'https://github.com/trending'], ['掘金社区', 'https://juejin.cn/'], ['V2EX', 'https://www.v2ex.com/']]) {
+      await chrome.bookmarks.create({ parentId: '1', title, url });
+    }
     return out;
   })()`);
   console.log('书签目录:', JSON.stringify(seed));
@@ -248,6 +252,43 @@ try {
     await evaluate('window.__tmFav(); true');
     await sleep(250);
   };
+
+  // ---------------------- 未分类书签（根目录）右键「移动到指定文件夹」
+  await evaluate(`(async () => {
+    window.__tmPrepare();
+    const rootTab = [...document.querySelectorAll('#categories-list li')]
+      .find(li => (li.dataset.title || '').trim() === '收藏夹栏');
+    if (rootTab) {
+      rootTab.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      // 点击会折叠子列表，这里强制展开，保持侧栏文件夹树可见
+      const sub = rootTab.nextElementSibling;
+      if (sub && sub.tagName === 'UL') sub.style.display = 'block';
+    } else if (typeof updateBookmarksDisplay === 'function') {
+      updateBookmarksDisplay('1');
+    }
+    await new Promise(r => setTimeout(r, 900));
+    window.__tmFav();
+    return true;
+  })()`);
+  await sleep(500);
+  await evaluate(`(async () => {
+    const card = [...document.querySelectorAll('.bookmark-card')]
+      .find(c => (c.dataset.title || '') === '掘金社区');
+    if (!card) return false;
+    const r = card.getBoundingClientRect();
+    card.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true,
+      clientX: Math.round(r.left + r.width * 0.55), clientY: Math.round(r.top + r.height * 0.7) }));
+    await new Promise(x => setTimeout(x, 450));
+    return true;
+  })()`);
+  await shot('11-unclassified-move-menu.png');
+
+  // 关闭菜单，回到文件夹视图再拍主视觉
+  await evaluate(`(() => {
+    document.querySelectorAll('.custom-context-menu').forEach(m => { m.style.display = 'none'; });
+    return true;
+  })()`);
+  await sleep(200);
 
   // -------------------------------------------------------------- 1) 主视觉
   const heroVariants = [

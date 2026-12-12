@@ -94,6 +94,22 @@ GitMark 是基于 **Alanrk/TabMark-Bookmark-New-Tab** 的二次开发（二创�
 
 
 
+#### 4. 未分类书签也能直接归档（拖拽 / 右键菜单）
+
+直接放在收藏夹栏根目录、没有归入任何文件夹的书签（「未分类」），现在不用再打开浏览器书签管理器整理，两种方式都能就地归档：
+
+- **右键菜单**：右键未分类书签 → **移动到指定文件夹…** → 在弹窗里搜索或点选目标文件夹。当前所在位置会标上「当前」，避免原地移动
+- **拖拽**：把未分类书签拖到**文件夹卡片**上，或拖到**侧栏的文件夹**上，松手即归档；拖动全程有「移动到指定文件夹…：目标名」的跟随提示
+- 两种方式都写入**浏览器原生书签**，完成后书签立即从原列表消失并出现在目标文件夹里，原文件夹与新文件夹的视图同时刷新
+
+![未分类书签右键移动到指定文件夹](docs/screenshots/11-unclassified-move-menu.png)
+
+*根目录下的未分类书签（GitHub Trending / V2EX）右键即可「移动到指定文件夹」。*
+
+| 拖到文件夹卡片 | 拖到侧栏文件夹 |
+| --- | --- |
+| ![拖到文件夹卡片](docs/screenshots/12-unclassified-drag-folder.png) | ![拖到侧栏文件夹](docs/screenshots/13-unclassified-drag-sidebar.png) |
+
 ### 五、安装（开发者模式）
 
 1. 到 [Releases](../../releases) 下载最新 `GitMark-Edge-v1.252.zip` 并解压（本地打包产物名为 `GitMark-Edge-v1.252-拖拽安装.zip`，内容相同）；
@@ -210,9 +226,19 @@ Upstream lets you upload a local wallpaper but gives you no way to remove it. Gi
 
 ![Appearance settings](docs/screenshots/08-settings-appearance.png)
 
-### Other adjustments (not features)
+#### 4. Archive unclassified bookmarks in place *(drag & drop / context menu)*
 
-Brand name / icon / favicon, accent colour changed from green to orange-red `#f2542d`, About page showing the version and a clickable project URL, a refreshed donate page, and removal of the upstream "bookmark cleanup" module.
+Bookmarks that sit directly under the bookmarks bar (i.e. not in any folder) no longer need a trip to the browser's bookmark manager:
+
+- **Context menu**: right-click the bookmark → **Move to folder…** → search or pick a folder. Your current location is tagged so you don't move it onto itself
+- **Drag & drop**: drag it onto a **folder card**, or onto a **folder in the sidebar**; a "Move to folder…: target" tooltip follows the drag
+- Both paths write a **native browser bookmark**; the bookmark leaves the current list and shows up in the target folder immediately
+
+![Move an unclassified bookmark](docs/screenshots/11-unclassified-move-menu.png)
+
+| Drop on a folder card | Drop on a sidebar folder |
+| --- | --- |
+| ![Drop on folder card](docs/screenshots/12-unclassified-drag-folder.png) | ![Drop on sidebar folder](docs/screenshots/13-unclassified-drag-sidebar.png) |
 
 ### Installation (developer mode)
 

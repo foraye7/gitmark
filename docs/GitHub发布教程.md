@@ -6,7 +6,7 @@
 
 > **本地已经准备好了**：项目已经是一个 git 仓库（3 次提交 + `v1.250`/`v1.251`/`v1.252` 三个标签），
 > remote 指向 `https://github.com/foraye7/gitmark`，`.gitignore` 已排除 `dist/`、`node_modules/`、截图缓存。
-> 也就是说——**你只要在网页上建一个空仓库，剩下的 `git push` 一步就能完成**。
+> 仓库已建好并推送完成（https://github.com/foraye7/gitmark），下文步骤作为**可复用的操作手册**保留。
 > 本教程既适用于"网页手动上传"，也适用于"让我直接推送"。
 
 目录
@@ -18,6 +18,7 @@
 6. [以后怎么发新版本](#六以后怎么发新版本)
 7. [常见问题](#七常见问题)
 8. [本教程配图位置一览](#八本教程配图位置一览)
+9. [日常维护：自己改文字、换图片](#九日常维护自己改文字换图片)
 
 ---
 
@@ -292,3 +293,69 @@ GitMark v1.252
 | Release 说明（可选） | `docs/screenshots/08-settings-appearance.png` | 外观设置：本地壁纸可删除 |
 
 > 其他可用图：`03-sidebar-search-empty.png`（搜索空状态）、`06-bookmark-context-menu.png`（书签右键菜单）、`10-settings-donate.png`（赞赏页）、`hero-alt-light.png` / `hero-alt-sunset.png`（两个备用主视觉）。
+
+---
+
+## 九、日常维护：自己改文字、换图片
+
+### 1. 改 README 里的文字（纯网页操作，30 秒）
+
+1. 打开 <https://github.com/foraye7/gitmark>
+2. 页面下半部分的 README 区域，右上角有一个 **铅笔图标 ✏️**，点它进入编辑
+3. 直接改文字 → 右上角 **Commit changes…** → 弹窗里写一句说明（例如 `docs: 更新赞助说明`）→ **Commit changes**
+4. 刷新页面就能看到效果
+
+> 中文版和英文版都在同一个 `README.md` 里，改的时候注意别只改一半。
+
+### 2. 换二维码图片（同名覆盖最省事）
+
+**推荐做法：文件名保持不变，直接覆盖**
+
+1. 仓库首页 → **Add file** → **Upload files**
+2. 把新图**命名为和原来一样**（`wechat-official-account.png` / `wechat-donate.png`），拖进 `docs/support/` 目录
+3. GitHub 会提示同名文件将被替换 → **Commit changes**
+
+因为 README 里写的是固定路径 `docs/support/wechat-official-account.png`，只要文件名不变，换图后立即生效，**不用改 README 一个字**。
+
+**用新文件名的话**，上传后还要改 README 里这一行：
+
+```html
+<img src="docs/support/wechat-official-account.png" width="620" alt="微信公众号：牛马工具社">
+```
+
+把 `src="..."` 换成新文件名即可（路径是**相对仓库根目录**，区分大小写，`Wechat.png` 和 `wechat.png` 是两个文件）。
+
+### 3. 图片规格建议
+
+| 用途 | 建议宽度 | 建议大小 | 说明 |
+| --- | --- | --- | --- |
+| 公众号横幅 | 620~1280 px | < 300 KB | 长条形，太大会拖慢 README 加载 |
+| 赞赏码 / 二维码 | 300~600 px | < 200 KB | **不要过度压缩**，二维码糊了扫不出来 |
+| 截图 | 1200~1920 px | < 800 KB | 用 PNG；JPEG 会让界面文字发虚 |
+
+### 4. 两个「wechat-donate.png」别搞混
+
+| 路径 | 作用 | 改了之后要做什么 |
+| --- | --- | --- |
+| `docs/support/wechat-donate.png` | **只影响 GitHub README** 里显示的赞赏码 | 直接提交即可生效 |
+| `images/wechat-donate.png` | **影响扩展「设置 → 赞赏」页面**里显示的赞赏码 | 要重新打包 + 发新版本，用户更新扩展后才看得到 |
+
+### 5. 本地改完再推上去（适合一次改多处）
+
+```bash
+# 改完文件后
+git add -A
+git commit -m "docs: 更新支持与赞赏"
+git push
+```
+
+或者用 GitHub Desktop：改文件 → 左侧看到变更 → 写说明 → **Commit** → **Push origin**。
+
+### 6. 改了东西要不要升版本号？
+
+| 改了什么 | 要不要升版本 / 重新打包 |
+| --- | --- |
+| README、教程、截图（`docs/` 下的一切） | ❌ 不用。直接 commit + push 就行 |
+| 扩展的界面、功能、图标（`src/`、`images/`、`_locales/`、`manifest.json`） | ✅ 要。改 `manifest.json` 的 `version` → `python tools/package-edge.py` → 发新 Release |
+
+> 判断口诀：**只改"看的说明"就不用动版本；改了"装的东西"就必须升版本并重新打包。**

@@ -118,7 +118,27 @@ GitMark 是基于 **Alanrk/TabMark-Bookmark-New-Tab** 的二次开发（二创�
 | 1.251 | 清理残留的上游品牌信息，manifest 补 `author` / `homepage_url` |
 | 1.250 | 新增「侧栏书签搜索」「空白处新建书签」「删除本地壁纸」三项功能 |
 
-### 八、致谢与许可
+### 八、支持与赞赏
+
+**微信公众号**
+
+欢迎关注我的微信公众号，分享好用的开源工具、实用软件、干货教程、资源素材等。
+
+<p align="center">
+  <img src="docs/support/wechat-official-account.png" width="620" alt="微信公众号：牛马工具社">
+</p>
+
+**赞赏**
+
+如果你觉得这个项目对你有帮助，可以请我喝杯咖啡~
+
+<p align="center">
+  <img src="docs/support/wechat-donate.png" width="300" alt="微信赞赏码">
+</p>
+
+邮箱：[sunday7@88.com](mailto:sunday7@88.com)
+
+### 九、致谢与许可
 
 - 上游：[Alanrk/TabMark-Bookmark-New-Tab](https://github.com/Alanrk/TabMark-Bookmark-New-Tab)，本项目为其二创，保留原作者署名。
 - 上游仓库页面未标注具体许可证文件；公开分发或商用前请确认上游许可条款，并在本仓库补一个匹配的 `LICENSE`。
@@ -209,6 +229,26 @@ Brand name / icon / favicon, accent colour changed from green to orange-red `#f2
 ### Version
 
 **1.252**, upstream baseline v1.245. See `manifest.json`.
+
+### Support & donation
+
+**WeChat Official Account**
+
+Follow my WeChat official account for open-source tools, handy software, tutorials and resource packs.
+
+<p align="center">
+  <img src="docs/support/wechat-official-account.png" width="620" alt="WeChat official account">
+</p>
+
+**Donation**
+
+If this project has helped you, you can buy me a coffee.
+
+<p align="center">
+  <img src="docs/support/wechat-donate.png" width="300" alt="WeChat donation QR code">
+</p>
+
+Email: [sunday7@88.com](mailto:sunday7@88.com)
 
 ### Credits & license
 

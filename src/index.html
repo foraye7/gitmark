@@ -47,6 +47,8 @@
     </aside>
     <main class="flex-1 bg-gray-50 p-8 overflow-auto flex flex-col">
       <div class="welcome-search-container">
+        <!-- [v1.255] 时钟与日期模块（可选显示，在欢迎语上方） -->
+        <div id="date-time-display" class="date-time-display"></div>
         <div id="welcome-message" data-i18n="welcomeMessage" style="visibility: hidden;"></div>
       </div>
       <div class="flex justify-between items-center mb-4">
@@ -355,6 +357,56 @@
                     <span class="slider round"></span>
                   </label>
                 </div>
+
+<!-- [v1.253] 主页文件夹填充色 -->
+                <h4 class="settings-section-title" data-i18n="folderTintTitle">主页文件夹填充色</h4>
+                <p class="settings-hint-text" data-i18n="folderTintHint">仅在主页显示，不改变真实书签颜色</p>
+                <div class="setting-option">
+                  <label for="folder-tint-enabled" class="switch-label" data-i18n="folderTintEnable">启用主页文件夹填充色标注</label>
+                  <label class="switch">
+                    <input type="checkbox" id="folder-tint-enabled" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+
+                <!-- [v1.253] 时间与日期显示 -->
+                <h4 class="settings-section-title" data-i18n="dateTimeTitle">时间与日期显示</h4>
+                <div class="setting-option">
+                  <label for="show-current-time" class="switch-label" data-i18n="showCurrentTime">显示当前时间</label>
+                  <label class="switch">
+                    <input type="checkbox" id="show-current-time">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <div class="settings-select-row">
+                  <label for="time-format-select" class="switch-label" data-i18n="timeFormatLabel">时间制式</label>
+                  <select id="time-format-select">
+                    <option value="24" data-i18n="timeFormat24">24 小时制</option>
+                    <option value="12" data-i18n="timeFormat12">12 小时制</option>
+                  </select>
+                </div>
+                <div class="setting-option">
+                  <label for="show-month-day" class="switch-label" data-i18n="showMonthDay">显示当前月-日</label>
+                  <label class="switch">
+                    <input type="checkbox" id="show-month-day">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <div class="setting-option">
+                  <label for="show-weekday" class="switch-label" data-i18n="showWeekday">显示星期</label>
+                  <label class="switch">
+                    <input type="checkbox" id="show-weekday">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+                <div class="setting-option">
+                  <label for="show-lunar-date" class="switch-label" data-i18n="showLunarDate">显示农历月日</label>
+                  <label class="switch">
+                    <input type="checkbox" id="show-lunar-date">
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+
             </div>
           </div>
           <div id="search-settings" class="settings-tab-content">
@@ -420,6 +472,15 @@
                 <input type="checkbox" id="enable-quick-links">
                 <span class="slider round"></span>
               </label>
+            </div>
+            <!-- [v1.253] 推荐网站布局：1 排 10 个 / 2 排每排 10 个 -->
+            <h4 class="settings-section-title" data-i18n="quickLinksLayoutTitle">推荐网站布局</h4>
+            <div class="settings-select-row">
+              <span class="switch-label" data-i18n="quickLinksLayoutRow">排列方式</span>
+              <select id="quick-links-layout" aria-label="推荐网站布局">
+                <option value="1x10" data-i18n="quickLinksLayoutSingle">1 排（10 个）</option>
+                <option value="2x10" data-i18n="quickLinksLayoutDouble">2 排（每排 10 个）</option>
+              </select>
             </div>
           </div>
           <!-- 添加链接打开方式设置面板 -->

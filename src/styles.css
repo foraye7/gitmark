@@ -2960,3 +2960,371 @@ body.tm-dragging {
   height: 40px;
   object-fit: contain;
 }
+
+/* ===== [v1.253] 主页文件夹填充色（仅显示层，侧边栏不受影响） ===== */
+.bookmark-folder.tm-folder-tinted,
+.bookmark-folder.tm-folder-tinted:hover {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 6px 16px -10px var(--tm-folder-tint, rgba(15, 23, 42, 0.45)) !important;
+}
+
+.bookmark-folder.tm-folder-tinted:hover {
+  filter: brightness(1.05);
+}
+
+/* 图标给一层半透明白底，避免白色实心图标糊在颜色里 */
+.bookmark-folder.tm-folder-tinted .material-icons,
+.bookmark-folder.tm-folder-tinted .icon-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 18px;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.bookmark-folder.tm-folder-tinted .card-title,
+.bookmark-folder.tm-folder-tinted .card-title:hover,
+.bookmark-folder.tm-folder-tinted .material-icons,
+.bookmark-folder.tm-folder-tinted .icon-svg,
+[data-theme="dark"] .bookmark-folder.tm-folder-tinted .card-title,
+[data-theme="dark"] .bookmark-folder.tm-folder-tinted .card-title:hover,
+[data-theme="dark"] .bookmark-folder.tm-folder-tinted .material-icons,
+[data-theme="dark"] .bookmark-folder.tm-folder-tinted .icon-svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* 文件夹填充色浮层 */
+.tm-folder-palette {
+  position: fixed;
+  z-index: 10000;
+  width: 236px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="dark"] .tm-folder-palette {
+  background: #2b2b2b;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}
+
+.tm-folder-palette-title {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #6b7280;
+}
+
+[data-theme="dark"] .tm-folder-palette-title {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tm-folder-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+  margin-bottom: 10px;
+}
+
+/* 自定义取色格：虚线圈 + 加号，点开原生取色器 */
+.tm-folder-palette-custom {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(120, 120, 120, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #6b7280;
+  font-size: 16px;
+  line-height: 1;
+  overflow: hidden;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.tm-folder-palette-custom:hover {
+  border-color: var(--primary-color, #f2542d);
+  color: var(--primary-color, #f2542d);
+}
+
+.tm-folder-palette-custom input[type="color"] {
+  position: absolute;
+  inset: -6px;
+  width: 46px;
+  height: 46px;
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.tm-folder-color-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tm-folder-color-swatch:hover {
+  transform: scale(1.08);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.26);
+}
+
+.tm-folder-color-swatch.selected {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--primary-color, #f2542d);
+}
+
+.tm-folder-color-clear {
+  width: 100%;
+  border: 1px solid rgba(120, 120, 120, 0.32);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+/* ===== [v1.253] 时间与日期显示（两行式：时间 / 日期信息） ===== */
+.welcome-search-container {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-time-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  color: #1f2937;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.35);
+}
+
+.date-time-display:empty {
+  display: none;
+}
+
+.date-time-display .dt-time {
+  display: flex;
+  align-items: flex-start;
+  line-height: 1;
+  font-size: 54px;
+  font-weight: 300;
+  letter-spacing: 1.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.date-time-display .dt-ampm {
+  margin: 6px 0 0 6px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.55;
+}
+
+.date-time-display .dt-meta {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: rgba(31, 41, 55, 0.58);
+  white-space: nowrap;
+}
+
+.date-time-display .dt-sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.date-time-display .dt-item {
+  display: inline-flex;
+  align-items: center;
+}
+
+[data-theme="dark"] .date-time-display {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .date-time-display .dt-meta {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+
+.settings-hint-text {
+  margin: 2px 0 8px;
+  font-size: 12px;
+  opacity: 0.72;
+}
+
+.settings-select-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 1rem;
+  padding: 0.75rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+[data-theme="dark"] .settings-select-row {
+  background-color: #2f2f2f;
+}
+
+/* 设置分组之间留出呼吸空间 */
+.settings-section-title {
+  margin-top: 22px;
+}
+
+.settings-section-title:first-of-type {
+  margin-top: 12px;
+}
+
+.settings-select-row select {
+  min-width: 120px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(120, 120, 120, 0.45);
+  background: rgba(255, 255, 255, 0.9);
+  color: #222;
+}
+
+[data-theme="dark"] .settings-select-row select {
+  background: #3a3a3a;
+  color: #fff;
+  border-color: #666;
+}
+
+/* ===== [v1.253] 网站推荐：10 列网格 / 2 排 / 文字图标 / 拖拽 ===== */
+.quick-links-container,
+.quick-links-container.tm-ql-two-rows {
+  display: grid;
+  grid-template-columns: repeat(10, 76px);
+  justify-content: center;
+  align-content: start;
+  gap: 20px 10px;
+  width: min(100%, 900px);
+  margin: 0 auto;
+  min-height: 0;
+}
+
+.quick-link-item-container {
+  position: relative !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 76px;
+  cursor: grab;
+}
+
+.quick-link-item-container:active {
+  cursor: grabbing;
+}
+
+.quick-link-item {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  overflow: hidden;
+}
+
+.quick-link-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
+}
+
+[data-theme="dark"] .quick-link-item {
+  background: #2b2b2b;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.quick-link-item img.tm-quick-favicon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* 图标无法识别时：网站名文字图标，圆形实色底 + 白字 */
+.tm-letter-favicon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.tm-letter-favicon[hidden] {
+  display: none;
+}
+
+.quick-link-item-container > span {
+  max-width: 76px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #4b5563;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="dark"] .quick-link-item-container > span {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.quick-link-item-container.tm-quick-dragging {
+  opacity: 0.45;
+}
+
+.quick-link-item-container.tm-quick-drop-target .quick-link-item {
+  outline: 2px dashed var(--primary-color, #f2542d);
+  outline-offset: 2px;
+}
+
+.quick-link-placeholder .placeholder-hint {
+  font-size: 11px;
+  opacity: 0.65;
+  white-space: nowrap;
+}

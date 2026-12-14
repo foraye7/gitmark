@@ -2,7 +2,49 @@ import { ICONS } from './icons.js';
 
 document.addEventListener('DOMContentLoaded', function () {
   const quickLinksContainer = document.getElementById('quick-links');
-  const MAX_DISPLAY = 10;
+
+  // [v1.253] 网站推荐布局：1 排 10 个 / 2 排每排 10 个
+  function getLayout() {
+    return new Promise((resolve) => {
+      chrome.storage.sync.get({ quickLinksLayout: '1x10' }, (result) => {
+        resolve(result.quickLinksLayout === '2x10'
+          ? { mode: '2x10', max: 20, perRow: 10 }
+          : { mode: '1x10', max: 10, perRow: 10 });
+      });
+    });
+  }
+
+  function applyLayoutClass(layout) {
+    if (quickLinksContainer) {
+      quickLinksContainer.classList.toggle('tm-ql-two-rows', layout.mode === '2x10');
+      quickLinksContainer.dataset.tmLayout = layout.mode;
+    }
+  }
+
+  // [v1.253] 固定网站 + 自定义排序
+  function getQuickLinkOrder() {
+    return new Promise((resolve) => {
+      chrome.storage.sync.get({ quickLinkOrder: [] }, (result) => resolve(result.quickLinkOrder || []));
+    });
+  }
+
+  function sortBySavedOrder(shortcuts, order) {
+    const position = new Map(order.map((url, index) => [url, index]));
+    return shortcuts
+      .map((site, index) => ({ site, index }))
+      .sort((a, b) => {
+        const pa = position.has(a.site.url) ? position.get(a.site.url) : Number.MAX_SAFE_INTEGER;
+        const pb = position.has(b.site.url) ? position.get(b.site.url) : Number.MAX_SAFE_INTEGER;
+        return pa === pb ? a.index - b.index : pa - pb;
+      })
+      .map(entry => entry.site);
+  }
+
+  function invalidateQuickLinksCache() {
+    quickLinksCache.data = null;
+    quickLinksCache.timestamp = 0;
+    try { localStorage.removeItem('quickLinksCache'); } catch (error) { /* ignore */ }
+  }
 
   // 添加快捷链接专用的状态变量
   let quickLinkToDelete = null;
@@ -93,35 +135,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // 获取固定的快捷方式
-  function getFixedShortcuts() {
-    return new Promise((resolve) => {
-      chrome.storage.sync.get('fixedShortcuts', (result) => {
-        resolve(result.fixedShortcuts || []);
-      });
-    });
-  }
-
   // 更新固定的快捷方式
-  function updateFixedShortcut(updatedSite, oldUrl) {
-    chrome.storage.sync.get('fixedShortcuts', (result) => {
-      let fixedShortcuts = result.fixedShortcuts || [];
-      const index = fixedShortcuts.findIndex(s => s.url === oldUrl);
-      if (index !== -1) {
-        fixedShortcuts[index] = updatedSite;
-      } else {
-        fixedShortcuts.push(updatedSite);
-      }
-      chrome.storage.sync.set({ fixedShortcuts }, () => {
-        if (chrome.runtime.lastError) {
-          console.error('Error saving updated shortcut:', chrome.runtime.lastError);
-        } else {
-          refreshQuickLink(updatedSite, oldUrl);
-          setTimeout(() => generateQuickLinks(), 0);
-        }
-      });
-    });
-  }
-
   // 智能排序历史记录
   function sortHistoryItems(items) {
     const now = new Date().getTime();
@@ -218,20 +232,33 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   // 2. 优化生成快速链接函数
+  // [v1.253] 过滤浏览器内部页面 / 扩展自身页面，避免"新标签页"这类噪声出现在推荐里
+  function tmIsInternalUrl(url) {
+    if (!url || typeof url !== 'string') return true;
+    const lower = url.toLowerCase();
+    if (/^(chrome|edge|about|chrome-extension|moz-extension|view-source):/.test(lower)) return true;
+    try {
+      if (lower.startsWith(chrome.runtime.getURL('').toLowerCase())) return true;
+    } catch (error) { /* ignore */ }
+    return false;
+  }
+
   async function generateQuickLinks() {
+    const layout = await getLayout();
+    applyLayoutClass(layout);
+    const maxDisplay = layout.max;
+    const savedOrder = await getQuickLinkOrder();
+
     // 首先尝试使用缓存数据快速渲染
     if (quickLinksCache.isValid()) {
-      renderQuickLinks(quickLinksCache.data);
-      
-      
+      renderQuickLinks(sortBySavedOrder(quickLinksCache.data, savedOrder));
+
       // 在后台更新缓存
       updateQuickLinksCache();
       return;
     }
-    
+
     // 如果没有有效缓存，则正常加载
-    const fixedShortcuts = await getFixedShortcuts();
-    const fixedUrls = new Set(fixedShortcuts.map(shortcut => shortcut.url));
     const blacklist = await getBlacklist();
     
     // 添加搜索引擎域名到黑名单
@@ -272,39 +299,31 @@ document.addEventListener('DOMContentLoaded', function () {
       const uniqueDomains = new Set();
       const allShortcuts = [];
 
-      // 首先添加固定的快捷方式
-      fixedShortcuts.forEach(shortcut => {
-        const domain = new URL(shortcut.url).hostname;
-        if (!updatedBlacklist.includes(domain)) {
-          allShortcuts.push(shortcut);
-          uniqueDomains.add(domain);
-        }
-      });
-
-      // 然后添加历史记录中的项目
+      // 按近一个月的访问记录生成推荐站点
       for (const item of sortedHistory) {
+        if (tmIsInternalUrl(item.url)) continue;
         const domain = new URL(item.url).hostname;
-        if (!fixedUrls.has(item.url) && !uniqueDomains.has(domain) && allShortcuts.length < MAX_DISPLAY && !updatedBlacklist.includes(domain)) {
+        if (!uniqueDomains.has(domain) && allShortcuts.length < maxDisplay && !updatedBlacklist.includes(domain)) {
           uniqueDomains.add(domain);
           allShortcuts.push({
             name: getSiteName(item.title, item.url),
             url: item.url,
-            favicon: faviconURL(item.url),
-            fixed: false
+            favicon: faviconURL(item.url)
           });
         }
       }
 
-      renderQuickLinks(allShortcuts);
+      renderQuickLinks(sortBySavedOrder(allShortcuts, savedOrder));
       
     });
   }
 
   // 3. 添加后台更新缓存的函数
   async function updateQuickLinksCache() {
-    const fixedShortcuts = await getFixedShortcuts();
-    const fixedUrls = new Set(fixedShortcuts.map(shortcut => shortcut.url));
-    const blacklist = await getBlacklist();
+    const layout = await getLayout();
+    applyLayoutClass(layout);
+    const maxDisplay = layout.max;
+    const savedOrder = await getQuickLinkOrder();
     
     // 重新获取更新后的黑名单
     const updatedBlacklist = await getBlacklist();
@@ -321,32 +340,45 @@ document.addEventListener('DOMContentLoaded', function () {
       const uniqueDomains = new Set();
       const allShortcuts = [];
 
-      // 首先添加固定的快捷方式
-      fixedShortcuts.forEach(shortcut => {
-        const domain = new URL(shortcut.url).hostname;
-        if (!updatedBlacklist.includes(domain)) {
-          allShortcuts.push(shortcut);
-          uniqueDomains.add(domain);
-        }
-      });
-
-      // 然后添加历史记录中的项目
       for (const item of sortedHistory) {
+        if (tmIsInternalUrl(item.url)) continue;
         const domain = new URL(item.url).hostname;
-        if (!fixedUrls.has(item.url) && !uniqueDomains.has(domain) && allShortcuts.length < MAX_DISPLAY && !updatedBlacklist.includes(domain)) {
+        if (!uniqueDomains.has(domain) && allShortcuts.length < maxDisplay && !updatedBlacklist.includes(domain)) {
           uniqueDomains.add(domain);
           allShortcuts.push({
             name: getSiteName(item.title, item.url),
             url: item.url,
-            favicon: faviconURL(item.url),
-            fixed: false
+            favicon: faviconURL(item.url)
           });
         }
       }
 
       // 更新缓存
-      quickLinksCache.set(allShortcuts);
+      quickLinksCache.set(sortBySavedOrder(allShortcuts, savedOrder));
     });
+  }
+
+  // [v1.253] favicon 无法识别时，用网站名文字填充图标（自动优化字数）
+  function getLetterIconText(name, url) {
+    const clean = String(name || '').trim();
+    if (/[\u4e00-\u9fa5]/.test(clean)) {
+      const cn = clean.replace(/[^\u4e00-\u9fa5]/g, '');
+      return cn.slice(0, 2) || '网站';
+    }
+    const words = clean.split(/\s+/).filter(Boolean);
+    if (words.length > 1) return (words[0][0] + words[1][0]).toUpperCase();
+    try {
+      const host = new URL(url).hostname.replace(/^www\./, '');
+      return host.slice(0, 2).toUpperCase();
+    } catch (error) {
+      return (clean.slice(0, 2) || 'WEB').toUpperCase();
+    }
+  }
+
+  function colorFromString(text) {
+    let hash = 0;
+    for (let i = 0; i < text.length; i++) hash = (hash * 31 + text.charCodeAt(i)) | 0;
+    return `hsl(${Math.abs(hash) % 360} 68% 46%)`;
   }
 
   // 3. 优化渲染函数，使用 DocumentFragment 减少重排
@@ -479,21 +511,78 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       });
 
+      // [v1.253] 优先显示站点 favicon；加载失败时用网站名文字填充
       const img = document.createElement('img');
+      img.className = 'tm-quick-favicon';
       img.src = site.favicon;
       img.alt = `${site.name} Favicon`;
-      img.loading = 'lazy'; // 添加图片懒加载
+      img.loading = 'lazy';
+
+      const letterIcon = document.createElement('span');
+      letterIcon.className = 'tm-letter-favicon';
+      const letterText = getLetterIconText(site.name, site.url);
+      letterIcon.textContent = letterText;
+      letterIcon.style.background = colorFromString(site.name || site.url);
+      // 单字大一点、双字收一点，圆内更匀称
+      letterIcon.style.fontSize = letterText.length > 1 ? '17px' : '23px';
+      letterIcon.hidden = true;
+
       img.addEventListener('error', function () {
-        this.src = '../images/placeholder-icon.svg';
+        img.style.display = 'none';
+        letterIcon.hidden = false;
+      });
+      img.addEventListener('load', function () {
+        if (!img.naturalWidth) {
+          img.style.display = 'none';
+          letterIcon.hidden = false;
+        }
       });
 
       link.appendChild(img);
+      link.appendChild(letterIcon);
 
       const span = document.createElement('span');
       span.textContent = site.name;
 
       linkItem.appendChild(link);
       linkItem.appendChild(span);
+
+      // [v1.253] 拖拽交换位置
+      linkItem.draggable = true;
+      linkItem.title = chrome.i18n.getMessage('dragQuickLinkHint');
+      linkItem.addEventListener('dragstart', (event) => {
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', site.url);
+        linkItem.classList.add('tm-quick-dragging');
+      });
+      linkItem.addEventListener('dragend', () => linkItem.classList.remove('tm-quick-dragging'));
+      linkItem.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        event.dataTransfer.dropEffect = 'move';
+        linkItem.classList.add('tm-quick-drop-target');
+      });
+      linkItem.addEventListener('dragleave', () => linkItem.classList.remove('tm-quick-drop-target'));
+      linkItem.addEventListener('drop', async (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        linkItem.classList.remove('tm-quick-drop-target');
+        const sourceUrl = event.dataTransfer.getData('text/plain');
+        if (!sourceUrl || sourceUrl === site.url) return;
+        const source = quickLinksContainer.querySelector(`.quick-link-item-container[data-url="${CSS.escape(sourceUrl)}"]`);
+        if (!source) return;
+        const targetIndex = [...quickLinksContainer.children].indexOf(linkItem);
+        const sourceIndex = [...quickLinksContainer.children].indexOf(source);
+        if (sourceIndex < targetIndex) {
+          linkItem.parentNode.insertBefore(source, linkItem.nextSibling);
+        } else {
+          linkItem.parentNode.insertBefore(source, linkItem);
+        }
+        const newOrder = [...quickLinksContainer.querySelectorAll('.quick-link-item-container')]
+          .map(item => item.dataset.url);
+        chrome.storage.sync.set({ quickLinkOrder: newOrder }, () => {
+          invalidateQuickLinksCache();
+        });
+      });
 
       linkItem.addEventListener('contextmenu', (e) => {
         e.preventDefault();
@@ -503,27 +592,22 @@ document.addEventListener('DOMContentLoaded', function () {
       fragment.appendChild(linkItem);
     });
 
-    // 智能添加占位符
-    const placeholdersNeeded = Math.min(0, 10 - shortcuts.length); // 最多显示3个占位符
-    if (shortcuts.length < 10) {
-        for (let i = 0; i < placeholdersNeeded; i++) {
-            const placeholder = document.createElement('div');
-            placeholder.className = 'quick-link-placeholder';
-            
-            // 添加提示文本（可选）
-            if (i === 0 && shortcuts.length === 0) {
-                const hint = document.createElement('span');
-                hint.className = 'placeholder-hint';
-                hint.textContent = '访问网站将自动添加到这里';
-                placeholder.appendChild(hint);
-            }
-            
-            fragment.appendChild(placeholder);
-        }
+    // [v1.253] 不再补空白占位圆：只渲染真实站点，空列表时给一句提示即可
+    if (!shortcuts.length) {
+      const placeholder = document.createElement('div');
+      placeholder.className = 'quick-link-placeholder';
+      const hint = document.createElement('span');
+      hint.className = 'placeholder-hint';
+      hint.textContent = chrome.i18n.getMessage('quickLinksEmptyHint') || '访问网站将自动添加到这里';
+      placeholder.appendChild(hint);
+      fragment.appendChild(placeholder);
     }
 
+    // [v1.253] 列数按实际数量自适应（最多 10 列），少的时候整体居中，不留空圆
+    const columns = Math.max(1, Math.min(shortcuts.length || 1, 10));
+    quickLinksContainer.style.gridTemplateColumns = `repeat(${columns}, 76px)`;
+
     quickLinksContainer.appendChild(fragment);
-   
   }
 
   // 显示上下文菜单
@@ -553,6 +637,7 @@ document.addEventListener('DOMContentLoaded', function () {
       { text: chrome.i18n.getMessage("openInNewWindow"), icon: 'launch', action: () => window.open(site.url, '_blank', 'noopener,noreferrer') },
       { text: chrome.i18n.getMessage("openInIncognito"), icon: 'visibility_off', action: () => openInIncognito(site.url) },
       { text: chrome.i18n.getMessage("editQuickLink"), icon: 'edit', action: () => editQuickLink(site) },
+      // [v1.253] 固定 / 取消固定，固定后不会被历史推荐覆盖
       { text: chrome.i18n.getMessage("deleteQuickLink"), icon: 'delete', action: () => addToBlacklistConfirm(site) },
       { text: chrome.i18n.getMessage("copyLink"), icon: 'content_copy', action: () => copyToClipboard(site.url) },
       { text: chrome.i18n.getMessage("createQRCode"), icon: 'qr_code', action: () => createQRCode(site.url, site.name) }
@@ -577,7 +662,7 @@ document.addEventListener('DOMContentLoaded', function () {
         contextMenu.remove();
       });
 
-      if (index === 3 || index === 5) {
+      if (index === 3 || index === 6) {
         const divider = document.createElement('div');
         divider.className = 'custom-context-menu-divider';
         contextMenu.appendChild(divider);
@@ -731,11 +816,6 @@ document.addEventListener('DOMContentLoaded', function () {
           if (added) {
             if (quickLinkToDelete.fixed) {
               console.log('Removing fixed shortcut:', quickLinkToDelete);
-              chrome.storage.sync.get('fixedShortcuts', (result) => {
-                const fixedShortcuts = result.fixedShortcuts || [];
-                const updatedShortcuts = fixedShortcuts.filter(s => s.url !== quickLinkToDelete.url);
-                chrome.storage.sync.set({ fixedShortcuts: updatedShortcuts });
-              });
             }
             generateQuickLinks();
             // 使用 chrome.i18n.getMessage 显示删除成功提示
@@ -957,6 +1037,20 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  // [v1.253] 布局 / 排序 / 固定状态变化时即时重渲染
+  chrome.storage.onChanged.addListener((changes, namespace) => {
+    if (namespace !== 'sync') return;
+    if (changes.quickLinksLayout || changes.quickLinkOrder) {
+      invalidateQuickLinksCache();
+      generateQuickLinks();
+    }
+  });
+
+  window.updateQuickLinksLayout = () => {
+    invalidateQuickLinksCache();
+    return generateQuickLinks();
+  };
 
   // 初始化
   generateQuickLinks();

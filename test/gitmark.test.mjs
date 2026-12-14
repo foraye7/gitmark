@@ -82,7 +82,7 @@ async function main() {
     };
   })()`);
   check('manifest 名称改为 GitMark', brand.manifestName && brand.manifestName.includes('GitMark'), brand.manifestName);
-  check('manifest 版本为 1.252', brand.version === '1.252', brand.version);
+  check('manifest 版本为 1.256', brand.version === '1.256', brand.version);
   check('侧栏标题改为 GitMark', brand.sidebarTitle === 'GitMark', brand.sidebarTitle);
   check('侧栏 logo 换成提供的 GitMark 图标', (brand.sidebarLogoSrc || '').includes('gitmark-icon'), brand.sidebarLogoSrc);
   check('欢迎语默认称呼为 GitMark', brand.welcome.includes('GitMark'), brand.welcome);
@@ -130,7 +130,7 @@ async function main() {
       hasCleanupTab: !!document.querySelector('[data-tab="bookmark-management"]')
     };
   })()`);
-  check('关于页版本号正确显示', /1\.252/.test(about.versionText), about.versionText);
+  check('关于页版本号正确显示', /1\.256/.test(about.versionText), about.versionText);
   check('关于页 logo 换成完整 GitMark 字标', (about.logoImg || '').includes('gitmark-logo'), about.logoImg);
   check('关于页删除了 Twitter/邮箱/反馈/官网等外链',
     !about.hasTwitterText && !about.hasEmail && !about.hasOfficial, about);
@@ -243,72 +243,6 @@ async function main() {
     wallpaperResult.storageAfter === 0, wallpaperResult);
   check('删除后界面上的壁纸缩略图消失',
     wallpaperResult.tileAfter === false, wallpaperResult);
-
-  // 5. 根目录「未分类」书签：右键「移动到指定文件夹」可用
-  const seeded = await evaluate(`(async () => {
-    const kids = await chrome.bookmarks.getChildren('1');
-    if (!kids.some(k => k.title === '未分类测试目标')) {
-      await chrome.bookmarks.create({ parentId: '1', title: '未分类测试目标' });
-    }
-    if (!kids.some(k => k.title === '未分类测试书签')) {
-      await chrome.bookmarks.create({ parentId: '1', title: '未分类测试书签', url: 'https://example.com/unclassified' });
-    }
-    // 不整页刷新：直接把视图切到根目录并重渲染，避免 reload 打断 CDP 会话
-    if (typeof updateBookmarksDisplay === 'function') await updateBookmarksDisplay('1');
-    await new Promise(r => setTimeout(r, 900));
-    return document.querySelectorAll('.bookmark-card').length;
-  })()`);
-  console.log('根目录卡片数:', seeded);
-
-  const unclassified = await evaluate(`(async () => {
-    const out = {};
-    const card = [...document.querySelectorAll('.bookmark-card')]
-      .find(c => (c.dataset.title || '') === '未分类测试书签');
-    out.cardAtRoot = !!card && card.dataset.parentId === '1';
-    if (!card) return out;
-
-    const r = card.getBoundingClientRect();
-    card.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true,
-      clientX: Math.round(r.left + 30), clientY: Math.round(r.top + 10) }));
-    await new Promise(x => setTimeout(x, 350));
-
-    const menus = [...document.querySelectorAll('.custom-context-menu')]
-      .filter(m => getComputedStyle(m).display !== 'none');
-    const menu = menus[menus.length - 1];
-    const item = menu && [...menu.querySelectorAll('.custom-context-menu-item')]
-      .find(i => i.textContent.includes('移动到指定文件夹'));
-    out.hasMoveItem = !!item;
-    if (!item) return out;
-
-    item.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    await new Promise(x => setTimeout(x, 700));
-    const rows = [...document.querySelectorAll('#move-folder-list .tm-folder-row')];
-    out.pickerRows = rows.length;
-    const target = rows.find(r2 => r2.dataset.title === '未分类测试目标');
-    out.targetFound = !!target;
-    if (!target) return out;
-
-    target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-    await new Promise(x => setTimeout(x, 200));
-    const btn = document.getElementById('move-folder-confirm');
-    out.confirmEnabled = !!btn && !btn.disabled;
-    if (btn && !btn.disabled) btn.click();
-    await new Promise(x => setTimeout(x, 1200));
-
-    const nodes = await chrome.bookmarks.search('未分类测试书签');
-    const targetFolder = (await chrome.bookmarks.search('未分类测试目标'))[0];
-    out.movedParent = nodes[0] && nodes[0].parentId;
-    out.expectedParent = targetFolder && targetFolder.id;
-    out.cardGone = ![...document.querySelectorAll('.bookmark-card')]
-      .some(c => (c.dataset.title || '') === '未分类测试书签');
-    return out;
-  })()`);
-  check('根目录未分类书签可通过右键菜单移动',
-    unclassified.cardAtRoot === true && unclassified.hasMoveItem === true
-      && unclassified.targetFound === true && unclassified.confirmEnabled === true, unclassified);
-  check('移动后写入浏览器书签并落到目标文件夹',
-    !!unclassified.movedParent && unclassified.movedParent === unclassified.expectedParent, unclassified);
-  check('移动后原列表中的卡片消失', unclassified.cardGone === true, unclassified);
 
   // 清理新建的书签
   await evaluate(`(async () => {

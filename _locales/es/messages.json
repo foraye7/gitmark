@@ -926,4 +926,71 @@
         "message": "Fondo eliminado",
         "description": "Aviso tras eliminar"
     }
+,
+    "clearFolderColor": {
+        "message": "Quitar color de relleno"
+    },
+    "customFolderColor": {
+        "message": "Color personalizado"
+    },
+    "dateTimeTitle": {
+        "message": "Mostrar hora y fecha"
+    },
+    "dragQuickLinkHint": {
+        "message": "Arrastra para reordenar"
+    },
+    "folderColorCleared": {
+        "message": "Color de relleno eliminado"
+    },
+    "folderColorSaved": {
+        "message": "Color de relleno aplicado"
+    },
+    "folderTintEnable": {
+        "message": "Activar color de relleno en la portada"
+    },
+    "folderTintHint": {
+        "message": "Solo se muestra en la portada; los colores reales de los marcadores no cambian"
+    },
+    "folderTintTitle": {
+        "message": "Color de relleno de carpetas en la portada"
+    },
+    "markFolderColor": {
+        "message": "Marcar color de relleno"
+    },
+    "quickLinksEmptyHint": {
+        "message": "Los sitios visitados se añadirán aquí automáticamente"
+    },
+    "quickLinksLayoutDouble": {
+        "message": "2 filas (10 por fila)"
+    },
+    "quickLinksLayoutRow": {
+        "message": "Disposición"
+    },
+    "quickLinksLayoutSingle": {
+        "message": "1 fila (10 sitios)"
+    },
+    "quickLinksLayoutTitle": {
+        "message": "Diseño de sitios recomendados"
+    },
+    "showCurrentTime": {
+        "message": "Mostrar la hora actual"
+    },
+    "showLunarDate": {
+        "message": "Mostrar fecha lunar"
+    },
+    "showMonthDay": {
+        "message": "Mostrar mes-día"
+    },
+    "showWeekday": {
+        "message": "Mostrar día de la semana"
+    },
+    "timeFormat12": {
+        "message": "12 horas"
+    },
+    "timeFormat24": {
+        "message": "24 horas"
+    },
+    "timeFormatLabel": {
+        "message": "Formato de hora"
+    }
 }

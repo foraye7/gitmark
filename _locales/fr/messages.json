@@ -908,4 +908,71 @@
         "message": "Fond téléversé supprimé",
         "description": "Message après suppression"
     }
+,
+    "clearFolderColor": {
+        "message": "Effacer la couleur"
+    },
+    "customFolderColor": {
+        "message": "Couleur personnalisée"
+    },
+    "dateTimeTitle": {
+        "message": "Affichage de l’heure et de la date"
+    },
+    "dragQuickLinkHint": {
+        "message": "Glisser pour réorganiser"
+    },
+    "folderColorCleared": {
+        "message": "Couleur de la page d’accueil effacée"
+    },
+    "folderColorSaved": {
+        "message": "Couleur de la page d’accueil définie"
+    },
+    "folderTintEnable": {
+        "message": "Activer la couleur de remplissage sur la page d’accueil"
+    },
+    "folderTintHint": {
+        "message": "Affiché uniquement sur la page d’accueil ; les vraies couleurs des favoris restent inchangées"
+    },
+    "folderTintTitle": {
+        "message": "Couleur de remplissage des dossiers sur la page d’accueil"
+    },
+    "markFolderColor": {
+        "message": "Définir la couleur"
+    },
+    "quickLinksEmptyHint": {
+        "message": "Les sites visités apparaîtront ici automatiquement"
+    },
+    "quickLinksLayoutDouble": {
+        "message": "2 lignes (10 par ligne)"
+    },
+    "quickLinksLayoutRow": {
+        "message": "Disposition"
+    },
+    "quickLinksLayoutSingle": {
+        "message": "1 ligne (10 sites)"
+    },
+    "quickLinksLayoutTitle": {
+        "message": "Disposition des sites recommandés"
+    },
+    "showCurrentTime": {
+        "message": "Afficher l’heure actuelle"
+    },
+    "showLunarDate": {
+        "message": "Afficher la date lunaire"
+    },
+    "showMonthDay": {
+        "message": "Afficher mois-jour"
+    },
+    "showWeekday": {
+        "message": "Afficher le jour de la semaine"
+    },
+    "timeFormat12": {
+        "message": "12 heures"
+    },
+    "timeFormat24": {
+        "message": "24 heures"
+    },
+    "timeFormatLabel": {
+        "message": "Format de l’heure"
+    }
 }

@@ -954,4 +954,71 @@
         "message": "Hintergrundbild gelöscht",
         "description": "Meldung nach dem Löschen"
     }
+,
+    "clearFolderColor": {
+        "message": "Füllfarbe entfernen"
+    },
+    "customFolderColor": {
+        "message": "Eigene Farbe"
+    },
+    "dateTimeTitle": {
+        "message": "Uhrzeit und Datum anzeigen"
+    },
+    "dragQuickLinkHint": {
+        "message": "Ziehen zum Neuanordnen"
+    },
+    "folderColorCleared": {
+        "message": "Füllfarbe für die Startseite entfernt"
+    },
+    "folderColorSaved": {
+        "message": "Füllfarbe für die Startseite gesetzt"
+    },
+    "folderTintEnable": {
+        "message": "Füllfarbe für Startseitenordner aktivieren"
+    },
+    "folderTintHint": {
+        "message": "Nur auf der Startseite sichtbar; echte Lesezeichenfarben bleiben unverändert"
+    },
+    "folderTintTitle": {
+        "message": "Füllfarbe für Ordner auf der Startseite"
+    },
+    "markFolderColor": {
+        "message": "Füllfarbe markieren"
+    },
+    "quickLinksEmptyHint": {
+        "message": "Besuchte Websites werden hier automatisch hinzugefügt"
+    },
+    "quickLinksLayoutDouble": {
+        "message": "2 Zeilen (10 pro Zeile)"
+    },
+    "quickLinksLayoutRow": {
+        "message": "Anordnung"
+    },
+    "quickLinksLayoutSingle": {
+        "message": "1 Zeile (10 Websites)"
+    },
+    "quickLinksLayoutTitle": {
+        "message": "Layout der empfohlenen Websites"
+    },
+    "showCurrentTime": {
+        "message": "Aktuelle Uhrzeit anzeigen"
+    },
+    "showLunarDate": {
+        "message": "Mondkalender-Datum anzeigen"
+    },
+    "showMonthDay": {
+        "message": "Monat-Tag anzeigen"
+    },
+    "showWeekday": {
+        "message": "Wochentag anzeigen"
+    },
+    "timeFormat12": {
+        "message": "12-Stunden-Format"
+    },
+    "timeFormat24": {
+        "message": "24-Stunden-Format"
+    },
+    "timeFormatLabel": {
+        "message": "Zeitformat"
+    }
 }

@@ -1,0 +1,10 @@
+import re
+icons = open('src/icons.js', encoding='utf-8').read()
+defined = set(re.findall(r'^\s{2,4}([a-z_][a-z0-9_]*):\s*`', icons, re.M))
+script = open('src/script.js', encoding='utf-8').read()
+used = set(re.findall(r"icon:\s*'([a-z0-9_]+)'", script))
+used |= set(re.findall(r'icon:\s*"([a-z0-9_]+)"', script))
+used |= set(re.findall(r'ICONS\.([a-z0-9_]+)', script))
+missing = sorted(u for u in used if u not in defined)
+print('已定义图标数:', len(defined))
+print('代码用到但未定义:', missing)

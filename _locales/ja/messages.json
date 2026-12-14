@@ -965,4 +965,71 @@
         "message": "壁紙を削除しました",
         "description": "削除後の通知"
     }
+,
+    "clearFolderColor": {
+        "message": "塗り色を消去"
+    },
+    "customFolderColor": {
+        "message": "カスタム色"
+    },
+    "dateTimeTitle": {
+        "message": "時刻と日付の表示"
+    },
+    "dragQuickLinkHint": {
+        "message": "ドラッグして並べ替え"
+    },
+    "folderColorCleared": {
+        "message": "ホームページの塗り色を消去しました"
+    },
+    "folderColorSaved": {
+        "message": "ホームページの塗り色を設定しました"
+    },
+    "folderTintEnable": {
+        "message": "ホームページのフォルダー塗り色を有効にする"
+    },
+    "folderTintHint": {
+        "message": "ホームページのみ表示され、実際のブックマークの色は変わりません"
+    },
+    "folderTintTitle": {
+        "message": "ホームページのフォルダー塗り色"
+    },
+    "markFolderColor": {
+        "message": "塗り色を設定"
+    },
+    "quickLinksEmptyHint": {
+        "message": "訪問したサイトが自動的にここに追加されます"
+    },
+    "quickLinksLayoutDouble": {
+        "message": "2行（各行10件）"
+    },
+    "quickLinksLayoutRow": {
+        "message": "並び方"
+    },
+    "quickLinksLayoutSingle": {
+        "message": "1行（10件）"
+    },
+    "quickLinksLayoutTitle": {
+        "message": "おすすめサイトのレイアウト"
+    },
+    "showCurrentTime": {
+        "message": "現在時刻を表示"
+    },
+    "showLunarDate": {
+        "message": "旧暦の月日を表示"
+    },
+    "showMonthDay": {
+        "message": "月-日を表示"
+    },
+    "showWeekday": {
+        "message": "曜日を表示"
+    },
+    "timeFormat12": {
+        "message": "12時間制"
+    },
+    "timeFormat24": {
+        "message": "24時間制"
+    },
+    "timeFormatLabel": {
+        "message": "時刻形式"
+    }
 }

@@ -365,6 +365,17 @@ class SettingsManager {
         this.toggleQuickLinksVisibility(isEnabled);
       });
     });
+
+    // [v1.253] 推荐网站布局：1 排 10 个 / 2 排每排 10 个
+    const layoutSelect = document.getElementById('quick-links-layout');
+    if (layoutSelect) {
+      chrome.storage.sync.get({ quickLinksLayout: '1x10' }, (result) => {
+        layoutSelect.value = result.quickLinksLayout === '2x10' ? '2x10' : '1x10';
+      });
+      layoutSelect.addEventListener('change', () => {
+        chrome.storage.sync.set({ quickLinksLayout: layoutSelect.value });
+      });
+    }
   }
 
   toggleQuickLinksVisibility(show) {
@@ -800,6 +811,48 @@ class SettingsManager {
       chrome.storage.sync.set({ showExtensionsLink: isVisible });
       this.toggleElementVisibility('#extensions-link', isVisible);
     });
+
+    // ===== [v1.253] 主页文件夹填充色 =====
+    const folderTintCheckbox = document.getElementById('folder-tint-enabled');
+    if (folderTintCheckbox) {
+      chrome.storage.sync.get({ folderTintEnabled: true }, (result) => {
+        folderTintCheckbox.checked = result.folderTintEnabled !== false;
+      });
+      folderTintCheckbox.addEventListener('change', () => {
+        chrome.storage.sync.set({ folderTintEnabled: folderTintCheckbox.checked });
+      });
+    }
+
+    // ===== [v1.253] 时间与日期显示 =====
+    const timeCheckboxes = [
+      ['show-current-time', 'showCurrentTime', false],
+      ['show-month-day', 'showMonthDay', false],
+      ['show-weekday', 'showWeekday', false],
+      ['show-lunar-date', 'showLunarDate', false]
+    ];
+    const timeFormatSelect = document.getElementById('time-format-select');
+    const existingIds = timeCheckboxes.filter(([id]) => document.getElementById(id));
+    if (existingIds.length || timeFormatSelect) {
+      const keys = timeCheckboxes.map(([, key]) => key).concat('timeFormat24');
+      chrome.storage.sync.get(Object.fromEntries(keys.map(k => [k, k === 'timeFormat24' ? true : false])), (result) => {
+        existingIds.forEach(([id, key]) => {
+          document.getElementById(id).checked = result[key] === true;
+        });
+        if (timeFormatSelect) {
+          timeFormatSelect.value = result.timeFormat24 === false ? '12' : '24';
+        }
+      });
+      existingIds.forEach(([id, key]) => {
+        document.getElementById(id).addEventListener('change', (event) => {
+          chrome.storage.sync.set({ [key]: event.target.checked });
+        });
+      });
+      if (timeFormatSelect) {
+        timeFormatSelect.addEventListener('change', () => {
+          chrome.storage.sync.set({ timeFormat24: timeFormatSelect.value === '24' });
+        });
+      }
+    }
   }
 
   // 辅助方法：切换元素可见性

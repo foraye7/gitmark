@@ -6,7 +6,7 @@
 
 **把浏览器收藏夹，变成一张干净、能一眼找到东西的新标签页。**
 
-[Alanrk/TabMark-Bookmark-New-Tab](https://github.com/Alanrk/TabMark-Bookmark-New-Tab) 的二创项目 · `版本 1.252` · `Edge / Chrome` · `Manifest V3`
+[Alanrk/TabMark-Bookmark-New-Tab](https://github.com/Alanrk/TabMark-Bookmark-New-Tab) 的二创项目 · `版本 1.256` · `Edge / Chrome` · `Manifest V3`
 
 [中文](#中文) · [English](#english)
 
@@ -26,7 +26,7 @@ GitMark 是一个**浏览器新标签页扩展**。它不要求你把书签搬�
 
 ### 二、来源：Alanrk/TabMark-Bookmark-New-Tab 的二创
 
-GitMark 是基于 **Alanrk/TabMark-Bookmark-New-Tab** 的二次开发（二创）项目。上游提供了整套成熟的「书签即主页」骨架——文件夹树、拖拽排序、右键菜单、多引擎搜索、悬浮球等；我在上游 v1.245 的基础上做加法：**新增了四项上游没有的功能**，其余是对上游能力的使用与打磨。
+GitMark 是基于 **Alanrk/TabMark-Bookmark-New-Tab** 的二次开发（二创）项目。上游提供了整套成熟的「书签即主页」骨架——文件夹树、拖拽排序、右键菜单、多引擎搜索、悬浮球等；我在上游 v1.245 的基础上做加法：**新增了三项上游没有的功能**，其余是对上游能力的使用与打磨。
 
 > 上游仓库：<https://github.com/Alanrk/TabMark-Bookmark-New-Tab>
 > 感谢原作者 Alanrk 把这样一套完整的新标签页实现开源出来。
@@ -69,7 +69,7 @@ GitMark 是基于 **Alanrk/TabMark-Bookmark-New-Tab** 的二次开发（二创�
 
 *按「设计」搜到 6 个书签，并单独列出匹配的文件夹「设计资源」。*
 
-#### 2. 空白处右键「新建文件夹」+「新建书签」
+#### 2. 空白处右键「新建文件夹」+「新建书签」（上游只能新建文件夹）
 
 上游右键空白区没有「新建书签文件夹」和「新建书签」功能，想加一条书签必须离开页面去浏览器书签管理器。GitMark 把它补齐了：
 
@@ -112,22 +112,32 @@ GitMark 是基于 **Alanrk/TabMark-Bookmark-New-Tab** 的二次开发（二创�
 
 ### 五、安装（开发者模式）
 
-1. 到 [Releases](../../releases) 下载最新 `GitMark-Edge.zip` 并解压（本地打包产物名为 `GitMark-Edge-拖拽安装.zip`，内容相同）；
+1. 到 [Releases](../../releases) 下载最新 `GitMark-Edge-v1.256.zip` 并解压（本地打包产物名为 `GitMark-Edge-v1.256-拖拽安装.zip`，内容相同）；
 2. 打开 `edge://extensions/`（Chrome 为 `chrome://extensions/`），开启「开发人员模式」；
 3. 把解压出来的、**直接包含 `manifest.json`** 的那个文件夹拖进扩展页面；或点「加载解压缩的扩展」选择它；
 4. 新建标签页即可使用。
 
 > 每次发版都会生成新的版本目录与压缩包，旧版本不删除，方便随时回退对比。
 
+### 六、版本
 
+当前 **1.252**（以 `manifest.json` 为准），上游基线 v1.245。
 
-### 六、支持与赞赏
+| 版本 | 变更 |
+|---|---|
+| **1.256** | 修复文件夹右键菜单「标注填充色」显示 undefined（补 palette 图标）；修复「推荐网站布局」出现在所有设置分组；补清「滚轮切换」说明 |
+| 1.255 | 在 v1.252 基线上仅新增 4 项：文件夹填充色（15 预设色 + 自定义取色）、可选时钟与日期模块、网站推荐拖拽排序与文字图标回退、推荐布局 1 排 / 2 排（每排 10 个） |
+| **1.252** | 关于页简介重写并新增可点击的项目地址链接 |
+| 1.251 | 清理残留的上游品牌信息，manifest 补 `author` / `homepage_url` |
+| 1.250 | 新增「侧栏书签搜索」「空白处新建书签」「删除本地壁纸」三项功能 |
+
+### 七、支持与赞赏
 
 **微信公众号**
 
 欢迎关注我的微信公众号，分享好用的开源工具、实用软件、干货教程、资源素材等。
 
-<p align="left">
+<p align="center">
   <img src="docs/support/wechat-official-account.png" width="620" alt="微信公众号：牛马工具社">
 </p>
 
@@ -135,13 +145,13 @@ GitMark 是基于 **Alanrk/TabMark-Bookmark-New-Tab** 的二次开发（二创�
 
 如果你觉得这个项目对你有帮助，可以请我喝杯咖啡~
 
-<p align="left">
+<p align="center">
   <img src="docs/support/wechat-donate.png" width="300" alt="微信赞赏码">
 </p>
 
 邮箱：[sunday7@88.com](mailto:sunday7@88.com)
 
-### 七、致谢与许可
+### 八、致谢与许可
 
 - 上游：[Alanrk/TabMark-Bookmark-New-Tab](https://github.com/Alanrk/TabMark-Bookmark-New-Tab)，本项目为其二创，保留原作者署名。
 - 上游仓库页面未标注具体许可证文件；公开分发或商用前请确认上游许可条款，并在本仓库补一个匹配的 `LICENSE`。
@@ -234,14 +244,14 @@ Bookmarks that sit directly under the bookmarks bar (i.e. not in any folder) no 
 
 ### Installation (developer mode)
 
-1. Download and unzip the latest `GitMark-Edge-v1.252.zip` from [Releases](../../releases);
+1. Download and unzip the latest `GitMark-Edge-v1.256.zip` from [Releases](../../releases);
 2. Open `edge://extensions/` (or `chrome://extensions/`) and enable **Developer mode**;
 3. Drag the unzipped folder that **directly contains `manifest.json`** into the page, or click *Load unpacked*;
 4. Open a new tab.
 
 ### Version
 
-**1.252**, upstream baseline v1.245. See `manifest.json`.
+**1.256**, upstream baseline v1.245. See `manifest.json`.
 
 ### Support & donation
 

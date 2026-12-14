@@ -13,7 +13,7 @@ GitMark v1.252
 - 已移除「书签整理」功能
 
 ## 安装
-1. 下载下方 `GitMark-Edge-v1.252.zip` 并解压
+1. 下载下方 `GitMark-Edge-v1.252-拖拽安装.zip` 并解压
 2. 打开 `edge://extensions/`（Chrome 为 `chrome://extensions/`），开启「开发人员模式」
 3. 把解压出来、直接包含 `manifest.json` 的文件夹拖进扩展页面
 4. 新建标签页即可使用

@@ -2821,6 +2821,200 @@ function showToast(message, duration = 3000) {
 
 
 
+// [v1.253] 主页文件夹填充色：只影响主页卡片，不改真实书签/文件夹颜色，侧边栏不受影响
+// [v1.254] 15 个精选色（按色相排列，白字对比足够）+ 自定义取色
+const FOLDER_TINT_COLORS = [
+  '#f2542d', // 品牌橙红
+  '#e11d48', // 玫瑰红
+  '#db2777', // 玫粉
+  '#9333ea', // 紫罗兰
+  '#4f46e5', // 靛蓝
+  '#2563eb', // 宝蓝
+  '#0891b2', // 青
+  '#0d9488', // 蓝绿
+  '#059669', // 翡翠
+  '#65a30d', // 橄榄
+  '#ca8a04', // 金
+  '#ea580c', // 珊瑚
+  '#b45309', // 琥珀棕
+  '#475569', // 石板灰
+  '#1e293b'  // 墨蓝
+];
+
+function getFolderTintSettings() {
+  return new Promise((resolve) => {
+    chrome.storage.sync.get({ folderTintEnabled: true, folderDisplayColors: {} }, resolve);
+  });
+}
+
+// 把 #rrggbb 调亮 / 调暗，用于生成填充色渐变
+function tmTintShades(hex) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim());
+  if (!m) return { light: hex, dark: hex };
+  const num = parseInt(m[1], 16);
+  const rgb = [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+  const mix = (target, ratio) => rgb
+    .map((c) => Math.round(c + (target - c) * ratio))
+    .map((c) => Math.max(0, Math.min(255, c)));
+  const toHex = (arr) => '#' + arr.map((c) => c.toString(16).padStart(2, '0')).join('');
+  return { light: toHex(mix(255, 0.16)), dark: toHex(mix(0, 0.14)) };
+}
+
+function applyFolderTintToCard(card, settings) {
+  if (!card || !card.dataset || !card.dataset.id) return;
+  const enabled = settings.folderTintEnabled !== false;
+  const color = enabled ? (settings.folderDisplayColors || {})[card.dataset.id] : null;
+
+  if (color) {
+    // 渐变填充（左上偏亮、右下偏深），比纯色块更有质感
+    const shades = tmTintShades(color);
+    card.classList.add('tm-folder-tinted');
+    card.style.setProperty('--tm-folder-tint', color);
+    card.style.setProperty('background', `linear-gradient(135deg, ${shades.light} 0%, ${color} 58%, ${shades.dark} 100%)`, 'important');
+    card.style.setProperty('border-color', 'rgba(255, 255, 255, 0.16)', 'important');
+  } else {
+    card.classList.remove('tm-folder-tinted');
+    card.style.removeProperty('--tm-folder-tint');
+    card.style.removeProperty('background');
+    card.style.removeProperty('border-color');
+    const cached = ColorCache.get(card.dataset.id, 'folder');
+    applyColors(card, cached || { primary: [230, 230, 230], secondary: [240, 240, 240] });
+  }
+}
+
+async function refreshFolderTints() {
+  const settings = await getFolderTintSettings();
+  document.querySelectorAll('#bookmarks-list .bookmark-folder[data-id]').forEach((card) => {
+    applyFolderTintToCard(card, settings);
+  });
+}
+
+// [v1.253] 文件夹填充色：独立浮层（不再塞进右键菜单，避免菜单自动收起把它带走）
+function closeFolderColorPalette() {
+  const el = document.getElementById('tm-folder-palette');
+  if (el) el.remove();
+  document.removeEventListener('mousedown', tmFolderPaletteOutside, true);
+  document.removeEventListener('keydown', tmFolderPaletteEsc, true);
+}
+
+function tmFolderPaletteOutside(event) {
+  const el = document.getElementById('tm-folder-palette');
+  if (el && !el.contains(event.target)) closeFolderColorPalette();
+}
+
+function tmFolderPaletteEsc(event) {
+  if (event.key === 'Escape') closeFolderColorPalette();
+}
+
+async function toggleFolderColorPalette(menu, folderCard) {
+  if (!folderCard) return;
+  const opened = document.getElementById('tm-folder-palette');
+  if (opened) { closeFolderColorPalette(); return; }
+
+  const folderId = folderCard.dataset.id;
+  const settings = await getFolderTintSettings();
+  const current = (settings.folderDisplayColors || {})[folderId];
+
+  const pop = document.createElement('div');
+  pop.id = 'tm-folder-palette';
+  pop.className = 'tm-folder-palette';
+
+  const title = document.createElement('div');
+  title.className = 'tm-folder-palette-title';
+  title.textContent = getLocalizedMessage('folderTintTitle') || '填充色';
+  pop.appendChild(title);
+
+  const grid = document.createElement('div');
+  grid.className = 'tm-folder-palette-grid';
+  FOLDER_TINT_COLORS.forEach((color) => {
+    const swatch = document.createElement('button');
+    swatch.type = 'button';
+    swatch.className = 'tm-folder-color-swatch' + (current === color ? ' selected' : '');
+    swatch.style.backgroundColor = color;
+    swatch.title = color;
+    swatch.setAttribute('aria-label', color);
+    swatch.addEventListener('click', (event) => {
+      event.stopPropagation();
+      chrome.storage.sync.get({ folderDisplayColors: {} }, (result) => {
+        const colors = { ...(result.folderDisplayColors || {}) };
+        colors[folderId] = color;
+        chrome.storage.sync.set({ folderDisplayColors: colors }, () => {
+          refreshFolderTints();
+          Utilities.showToast(getLocalizedMessage('folderColorSaved'));
+          closeFolderColorPalette();
+        });
+      });
+    });
+    grid.appendChild(swatch);
+  });
+
+  // 第 16 格：自定义取色（原生取色器）
+  const customCell = document.createElement('label');
+  customCell.className = 'tm-folder-palette-custom';
+  customCell.title = getLocalizedMessage('customFolderColor') || '自定义颜色';
+  const colorInput = document.createElement('input');
+  colorInput.type = 'color';
+  colorInput.value = current || FOLDER_TINT_COLORS[0];
+  customCell.appendChild(colorInput);
+  const customLabel = document.createElement('span');
+  customLabel.textContent = '+';
+  customCell.appendChild(customLabel);
+  colorInput.addEventListener('click', (event) => event.stopPropagation());
+  colorInput.addEventListener('change', (event) => {
+    event.stopPropagation();
+    const color = colorInput.value;
+    chrome.storage.sync.get({ folderDisplayColors: {} }, (result) => {
+      const colors = { ...(result.folderDisplayColors || {}) };
+      colors[folderId] = color;
+      chrome.storage.sync.set({ folderDisplayColors: colors }, () => {
+        refreshFolderTints();
+        Utilities.showToast(getLocalizedMessage('folderColorSaved'));
+        closeFolderColorPalette();
+      });
+    });
+  });
+  grid.appendChild(customCell);
+
+  pop.appendChild(grid);
+
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.className = 'tm-folder-color-clear';
+  clear.textContent = getLocalizedMessage('clearFolderColor') || '清除填充色';
+  clear.addEventListener('click', (event) => {
+    event.stopPropagation();
+    chrome.storage.sync.get({ folderDisplayColors: {} }, (result) => {
+      const colors = { ...(result.folderDisplayColors || {}) };
+      delete colors[folderId];
+      chrome.storage.sync.set({ folderDisplayColors: colors }, () => {
+        refreshFolderTints();
+        Utilities.showToast(getLocalizedMessage('folderColorCleared'));
+        closeFolderColorPalette();
+      });
+    });
+  });
+  pop.appendChild(clear);
+
+  document.body.appendChild(pop);
+
+  // 贴着文件夹卡片右下角弹出，并保证不超出视口
+  const rect = folderCard.getBoundingClientRect();
+  const popRect = pop.getBoundingClientRect();
+  let left = rect.left + rect.width / 2 - popRect.width / 2;
+  let top = rect.bottom + 8;
+  left = Math.max(8, Math.min(left, window.innerWidth - popRect.width - 8));
+  if (top + popRect.height > window.innerHeight - 8) top = rect.top - popRect.height - 8;
+  pop.style.left = `${Math.round(left)}px`;
+  pop.style.top = `${Math.max(8, Math.round(top))}px`;
+
+  if (menu) menu.style.display = 'none';
+
+  setTimeout(() => {
+    document.addEventListener('mousedown', tmFolderPaletteOutside, true);
+    document.addEventListener('keydown', tmFolderPaletteEsc, true);
+  }, 0);
+}
+
 function createFolderCard(folder, index) {
   const card = document.createElement('div');
   card.className = 'bookmark-folder card';
@@ -2871,6 +3065,9 @@ function createFolderCard(folder, index) {
     applyColors(card, defaultColors);
     ColorCache.set(folder.id, 'folder', defaultColors);
   }
+
+  // [v1.253] 应用主页专属填充色（不写回书签数据）
+  getFolderTintSettings().then((settings) => applyFolderTintToCard(card, settings));
 
   // 修改右键点击事件，使用文件夹的上下文菜单
   card.addEventListener('contextmenu', async function (event) {
@@ -3326,6 +3523,17 @@ async function createMenuItems(menu) {
     },
     // 原有的菜单项
     { text: getLocalizedMessage('rename'), icon: 'edit', action: () => currentBookmarkFolder && openEditBookmarkFolderDialog(currentBookmarkFolder) },
+    // [v1.253] 主页文件夹填充色标注（仅显示层）
+    {
+      text: getLocalizedMessage('markFolderColor'),
+      icon: 'palette',
+      className: 'tm-menu-item-folder-tint',
+      action: () => {
+        const folder = currentBookmarkFolder;
+        if (!folder) return;
+        toggleFolderColorPalette(menu, folder);
+      }
+    },
     // [书签移动增强] 文件夹本身也可以移动到别的文件夹
     {
       text: getLocalizedMessage('moveToFolder'),
@@ -6125,6 +6333,9 @@ document.addEventListener('DOMContentLoaded', function() {
   chrome.storage.onChanged.addListener(function(changes, namespace) {
     if (namespace === 'sync' && changes.enableQuickLinks) {
       updateQuickLinksVisibility();
+    }
+    if (namespace === 'sync' && (changes.folderTintEnabled || changes.folderDisplayColors)) {
+      refreshFolderTints();
     }
   });
 

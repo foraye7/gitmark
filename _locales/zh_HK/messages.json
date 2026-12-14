@@ -822,7 +822,7 @@
         "description": "Title for wheel switching settings"
     },
     "wheelSwitchingDescription": {
-        "message": "開啟滾輪切換功能後，在主頁非書籤列表區域滾動滑鼠滾輪即可快速切換固定的資料夾",
+        "message": "開啟後，在主頁空白處（不在書籤列表或搜尋框內）滾動滑鼠滾輪，即可在已「固定到主頁」的資料夾之間循環切換。需先固定至少 2 個資料夾才會生效。",
         "description": "Description for wheel switching settings"
     },
     "enableWheelSwitching": {
@@ -1045,5 +1045,72 @@
     "wallpaperDeleted": {
         "message": "本機桌布已刪除",
         "description": "刪除桌布後的提示"
+    }
+,
+    "clearFolderColor": {
+        "message": "清除填充色"
+    },
+    "customFolderColor": {
+        "message": "自訂顏色"
+    },
+    "dateTimeTitle": {
+        "message": "時間同日期顯示"
+    },
+    "dragQuickLinkHint": {
+        "message": "拖動可調整順序"
+    },
+    "folderColorCleared": {
+        "message": "已清除主頁填充色"
+    },
+    "folderColorSaved": {
+        "message": "已設定主頁填充色"
+    },
+    "folderTintEnable": {
+        "message": "開啟主頁資料夾填充色標註"
+    },
+    "folderTintHint": {
+        "message": "只喺主頁顯示，唔會改動真實書籤顏色"
+    },
+    "folderTintTitle": {
+        "message": "主頁資料夾填充色"
+    },
+    "markFolderColor": {
+        "message": "標註填充色"
+    },
+    "quickLinksEmptyHint": {
+        "message": "瀏覽網站後會自動加入呢度"
+    },
+    "quickLinksLayoutDouble": {
+        "message": "2 排（每排 10 個）"
+    },
+    "quickLinksLayoutRow": {
+        "message": "排列方式"
+    },
+    "quickLinksLayoutSingle": {
+        "message": "1 排（10 個）"
+    },
+    "quickLinksLayoutTitle": {
+        "message": "推薦網站版面"
+    },
+    "showCurrentTime": {
+        "message": "顯示而家時間"
+    },
+    "showLunarDate": {
+        "message": "顯示農曆月日"
+    },
+    "showMonthDay": {
+        "message": "顯示而家月-日"
+    },
+    "showWeekday": {
+        "message": "顯示星期"
+    },
+    "timeFormat12": {
+        "message": "12 小時制"
+    },
+    "timeFormat24": {
+        "message": "24 小時制"
+    },
+    "timeFormatLabel": {
+        "message": "時間格式"
     }
 }

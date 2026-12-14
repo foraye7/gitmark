@@ -814,7 +814,7 @@
         "description": "Title for wheel switching settings"
     },
     "wheelSwitchingDescription": {
-        "message": "开启滚轮切换功能后，在主页非书签列表区域滚动鼠标滚轮即可快速切换固定的文件夹",
+        "message": "开启后，在主页空白处（不在书签列表或搜索框内）滚动鼠标滚轮，即可在已「固定到主页」的文件夹之间循环切换。需先固定至少 2 个文件夹才会生效。",
         "description": "Description for wheel switching settings"
     },
     "enableWheelSwitching": {
@@ -1068,5 +1068,72 @@
     "wallpaperDeleted": {
         "message": "本地壁纸已删除",
         "description": "删除壁纸后的提示"
+    }
+,
+    "clearFolderColor": {
+        "message": "清除填充色"
+    },
+    "customFolderColor": {
+        "message": "自定义颜色"
+    },
+    "dateTimeTitle": {
+        "message": "时间与日期显示"
+    },
+    "dragQuickLinkHint": {
+        "message": "拖动可调整顺序"
+    },
+    "folderColorCleared": {
+        "message": "已清除主页填充色"
+    },
+    "folderColorSaved": {
+        "message": "已设置主页填充色"
+    },
+    "folderTintEnable": {
+        "message": "启用主页文件夹填充色标注"
+    },
+    "folderTintHint": {
+        "message": "仅在主页显示，不改变真实书签颜色"
+    },
+    "folderTintTitle": {
+        "message": "主页文件夹填充色"
+    },
+    "markFolderColor": {
+        "message": "标注填充色"
+    },
+    "quickLinksEmptyHint": {
+        "message": "访问网站将自动添加到这里"
+    },
+    "quickLinksLayoutDouble": {
+        "message": "2 排（每排 10 个）"
+    },
+    "quickLinksLayoutRow": {
+        "message": "排列方式"
+    },
+    "quickLinksLayoutSingle": {
+        "message": "1 排（10 个）"
+    },
+    "quickLinksLayoutTitle": {
+        "message": "推荐网站布局"
+    },
+    "showCurrentTime": {
+        "message": "显示当前时间"
+    },
+    "showLunarDate": {
+        "message": "显示农历月日"
+    },
+    "showMonthDay": {
+        "message": "显示当前月-日"
+    },
+    "showWeekday": {
+        "message": "显示星期"
+    },
+    "timeFormat12": {
+        "message": "12 小时制"
+    },
+    "timeFormat24": {
+        "message": "24 小时制"
+    },
+    "timeFormatLabel": {
+        "message": "时间制式"
     }
 }

@@ -7,6 +7,140 @@ if (LEGACY_DEFAULT_NAMES.includes(userName)) {
   localStorage.setItem('userName', userName);
 }
 
+// [v1.253] 主页时间与日期显示（时间 / 24-12 小时制 / 月-日 / 星期 / 农历月日）
+const LUNAR_DAY_NAMES = [
+  '初一', '初二', '初三', '初四', '初五', '初六', '初七', '初八', '初九', '初十',
+  '十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十',
+  '廿一', '廿二', '廿三', '廿四', '廿五', '廿六', '廿七', '廿八', '廿九', '三十'
+];
+
+function formatLunarMonthDay(date) {
+  try {
+    const parts = new Intl.DateTimeFormat('zh-CN-u-ca-chinese', { month: 'long', day: 'numeric' })
+      .formatToParts(date);
+    const month = (parts.find(p => p.type === 'month') || {}).value || '';
+    const day = parseInt((parts.find(p => p.type === 'day') || {}).value, 10);
+    if (!month || !Number.isFinite(day)) return '';
+    return `农历${month}${LUNAR_DAY_NAMES[day - 1] || `${day}日`}`;
+  } catch (error) {
+    return '';
+  }
+}
+
+const DateTimeDisplay = {
+  timer: null,
+
+  init() {
+    this.update();
+    chrome.storage.onChanged.addListener((changes, namespace) => {
+      if (namespace === 'sync' && (
+        changes.showCurrentTime || changes.timeFormat24 ||
+        changes.showMonthDay || changes.showWeekday || changes.showLunarDate
+      )) {
+        this.update();
+      }
+    });
+    if (!this.timer) {
+      this.timer = setInterval(() => this.update(), 30000);
+    }
+  },
+
+  async update() {
+    const container = document.getElementById('date-time-display');
+    if (!container) return;
+
+    const settings = await new Promise(resolve => chrome.storage.sync.get({
+      showCurrentTime: false,
+      timeFormat24: true,
+      showMonthDay: false,
+      showWeekday: false,
+      showLunarDate: false
+    }, resolve));
+
+    const now = new Date();
+    const lang = chrome.i18n.getUILanguage();
+    const isChinese = lang.toLowerCase().startsWith('zh');
+
+    // 第一行：时间（12 小时制把 AM/PM 做成小号上标）
+    let timeText = '';
+    let ampmText = '';
+    if (settings.showCurrentTime) {
+      const hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      if (settings.timeFormat24) {
+        timeText = `${String(hours).padStart(2, '0')}:${minutes}`;
+      } else {
+        ampmText = hours >= 12 ? 'PM' : 'AM';
+        timeText = `${hours % 12 || 12}:${minutes}`;
+      }
+    }
+
+    // 第二行：月-日 · 星期 · 农历
+    const metaParts = [];
+    if (settings.showMonthDay) {
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      metaParts.push(isChinese ? `${month}月${day}日` : `${month}-${day}`);
+    }
+    if (settings.showWeekday) {
+      let weekday;
+      try {
+        weekday = new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(now);
+      } catch (error) {
+        weekday = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][now.getDay()];
+      }
+      metaParts.push(weekday);
+    }
+    if (settings.showLunarDate) {
+      const lunar = formatLunarMonthDay(now);
+      if (lunar) metaParts.push(lunar);
+    }
+
+    container.innerHTML = '';
+    container.dataset.hasTime = timeText ? '1' : '0';
+
+    if (timeText) {
+      const timeEl = document.createElement('div');
+      timeEl.className = 'dt-time';
+      const digits = document.createElement('span');
+      digits.className = 'dt-digits';
+      digits.textContent = timeText;
+      timeEl.appendChild(digits);
+      if (ampmText) {
+        const suffix = document.createElement('span');
+        suffix.className = 'dt-ampm';
+        suffix.textContent = ampmText;
+        timeEl.appendChild(suffix);
+      }
+      container.appendChild(timeEl);
+    }
+
+    if (metaParts.length) {
+      const metaEl = document.createElement('div');
+      metaEl.className = 'dt-meta';
+      metaParts.forEach((text, index) => {
+        if (index > 0) {
+          const sep = document.createElement('span');
+          sep.className = 'dt-sep';
+          metaEl.appendChild(sep);
+        }
+        const item = document.createElement('span');
+        item.className = 'dt-item';
+        item.textContent = text;
+        metaEl.appendChild(item);
+      });
+      container.appendChild(metaEl);
+    }
+  }
+};
+
+window.DateTimeDisplay = DateTimeDisplay;
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', () => DateTimeDisplay.init());
+} else {
+  DateTimeDisplay.init();
+}
+
 // 集中管理欢迎消息的颜色逻辑
 const WelcomeManager = {
     colorCache: {

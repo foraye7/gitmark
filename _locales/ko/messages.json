@@ -965,4 +965,71 @@
         "message": "배경화면을 삭제했습니다",
         "description": "삭제 후 알림"
     }
+,
+    "clearFolderColor": {
+        "message": "채우기 색상 지우기"
+    },
+    "customFolderColor": {
+        "message": "사용자 지정 색"
+    },
+    "dateTimeTitle": {
+        "message": "시간 및 날짜 표시"
+    },
+    "dragQuickLinkHint": {
+        "message": "드래그하여 순서 변경"
+    },
+    "folderColorCleared": {
+        "message": "홈페이지 채우기 색상이 지워졌습니다"
+    },
+    "folderColorSaved": {
+        "message": "홈페이지 채우기 색상이 설정되었습니다"
+    },
+    "folderTintEnable": {
+        "message": "홈페이지 폴더 채우기 색상 사용"
+    },
+    "folderTintHint": {
+        "message": "홈페이지에만 표시되며 실제 북마크 색상은 변경되지 않습니다"
+    },
+    "folderTintTitle": {
+        "message": "홈페이지 폴더 채우기 색상"
+    },
+    "markFolderColor": {
+        "message": "채우기 색상 지정"
+    },
+    "quickLinksEmptyHint": {
+        "message": "방문한 사이트가 여기에 자동으로 추가됩니다"
+    },
+    "quickLinksLayoutDouble": {
+        "message": "2줄 (줄당 10개)"
+    },
+    "quickLinksLayoutRow": {
+        "message": "배열 방식"
+    },
+    "quickLinksLayoutSingle": {
+        "message": "1줄 (10개)"
+    },
+    "quickLinksLayoutTitle": {
+        "message": "추천 사이트 레이아웃"
+    },
+    "showCurrentTime": {
+        "message": "현재 시간 표시"
+    },
+    "showLunarDate": {
+        "message": "음력 날짜 표시"
+    },
+    "showMonthDay": {
+        "message": "월-일 표시"
+    },
+    "showWeekday": {
+        "message": "요일 표시"
+    },
+    "timeFormat12": {
+        "message": "12시간제"
+    },
+    "timeFormat24": {
+        "message": "24시간제"
+    },
+    "timeFormatLabel": {
+        "message": "시간 형식"
+    }
 }

@@ -776,7 +776,7 @@
         "description": "Title for wheel switching settings"
     },
     "wheelSwitchingDescription": {
-        "message": "When wheel switching is enabled, you can quickly switch between pinned folders by scrolling the mouse wheel in non-bookmark list areas of the main page",
+        "message": "When enabled, scroll the wheel on empty space of the page (not over the bookmark list or search box) to cycle through folders pinned to the homepage. Pin at least 2 folders first.",
         "description": "Description for wheel switching settings"
     },
     "enableWheelSwitching": {
@@ -1053,5 +1053,72 @@
     "wallpaperDeleted": {
         "message": "Uploaded wallpaper deleted",
         "description": "Toast after deleting wallpaper"
+    }
+,
+    "clearFolderColor": {
+        "message": "Clear fill color"
+    },
+    "customFolderColor": {
+        "message": "Custom color"
+    },
+    "dateTimeTitle": {
+        "message": "Time and date display"
+    },
+    "dragQuickLinkHint": {
+        "message": "Drag to reorder"
+    },
+    "folderColorCleared": {
+        "message": "Homepage fill color cleared"
+    },
+    "folderColorSaved": {
+        "message": "Homepage fill color set"
+    },
+    "folderTintEnable": {
+        "message": "Enable homepage folder fill color"
+    },
+    "folderTintHint": {
+        "message": "Shown on the homepage only; real bookmark colors are unchanged"
+    },
+    "folderTintTitle": {
+        "message": "Homepage folder fill color"
+    },
+    "markFolderColor": {
+        "message": "Mark fill color"
+    },
+    "quickLinksEmptyHint": {
+        "message": "Visited sites will appear here automatically"
+    },
+    "quickLinksLayoutDouble": {
+        "message": "2 rows (10 per row)"
+    },
+    "quickLinksLayoutRow": {
+        "message": "Layout"
+    },
+    "quickLinksLayoutSingle": {
+        "message": "1 row (10 sites)"
+    },
+    "quickLinksLayoutTitle": {
+        "message": "Recommended sites layout"
+    },
+    "showCurrentTime": {
+        "message": "Show current time"
+    },
+    "showLunarDate": {
+        "message": "Show lunar date"
+    },
+    "showMonthDay": {
+        "message": "Show month-day"
+    },
+    "showWeekday": {
+        "message": "Show weekday"
+    },
+    "timeFormat12": {
+        "message": "12-hour"
+    },
+    "timeFormat24": {
+        "message": "24-hour"
+    },
+    "timeFormatLabel": {
+        "message": "Time format"
     }
 }

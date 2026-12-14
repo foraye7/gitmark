@@ -110,6 +110,36 @@ GitMark 是基于 **Alanrk/TabMark-Bookmark-New-Tab** 的二次开发（二创�
 | --- | --- |
 | ![拖到文件夹卡片](docs/screenshots/12-unclassified-drag-folder.png) | ![拖到侧栏文件夹](docs/screenshots/13-unclassified-drag-sidebar.png) |
 
+#### 5. 文件夹填充色（只在主页显示，不改真实书签）
+
+主页文件夹卡片右键 →「标注填充色」，弹出取色浮层：**15 个预设色 + 自定义取色 + 一键清除**。标注后卡片文字与图标自动转白，带同色渐变与投影；只作用于主界面显示层，**不写入浏览器书签**，侧边栏文件夹颜色不变。设置 → 布局设置可整体关闭。
+
+![文件夹填充色：取色浮层与已填充的文件夹](docs/screenshots/15-folder-tint.png)
+
+*「开发文档」橙红、「设计资源」靛蓝，都只在主页生效。*
+
+#### 6. 时钟与日期（可选，在欢迎语上方）
+
+默认关闭，在设置 → 布局设置里逐项打开：显示当前时间、时间制式（24 / 12 小时）、显示月-日、显示星期、显示农历月日。两行式排版：大号时间 + `12月14日 · 星期一 · 农历十一月初六`，12 小时制的 AM/PM 以小号上标显示；农历由浏览器内置中国农历日历计算。
+
+![时钟与日期](docs/screenshots/14-clock-date.png)
+
+![布局设置里的时间日期开关](docs/screenshots/17-layout-settings.png)
+
+#### 7. 网站推荐：拖动排序 + 图标自动兜底
+
+- 每个推荐网站可用鼠标**拖动交换位置**，顺序会记住
+- 图标优先取站点真实 favicon；取不到时自动用**网站名文字**填充（中文前 2 字、英文首字母），字号随字数自适应，底色按名称生成，保证白字清晰
+- 图标 56px 白色圆底 + 30px 站点图标，标签单行省略；并过滤浏览器内部页面，不再出现「新标签页」这类噪声
+
+![网站推荐：两排图标与文字兜底](docs/screenshots/16-quicklinks.png)
+
+#### 8. 推荐布局可选 2 排（每排 10 个）
+
+设置 → 网站推荐 →「推荐网站布局」：1 排（10 个）/ 2 排（每排 10 个）。选 2 排时最多展示 20 个站点，按 10 列网格排布；站点不足会自动收拢居中，不留空占位。
+
+![推荐网站布局设置](docs/screenshots/18-quicklinks-layout.png)
+
 ### 五、安装（开发者模式）
 
 1. 到 [Releases](../../releases) 下载最新 `GitMark-Edge-v1.256.zip` 并解压（本地打包产物名为 `GitMark-Edge-v1.256-拖拽安装.zip`，内容相同）；
@@ -241,6 +271,34 @@ Bookmarks that sit directly under the bookmarks bar (i.e. not in any folder) no 
 | Drop on a folder card | Drop on a sidebar folder |
 | --- | --- |
 | ![Drop on folder card](docs/screenshots/12-unclassified-drag-folder.png) | ![Drop on sidebar folder](docs/screenshots/13-unclassified-drag-sidebar.png) |
+
+#### 5. Folder fill colour *(display only, bookmarks untouched)*
+
+Right-click a folder card → **Mark with colour**: a palette with **15 presets + a custom colour picker + clear**. The card's text and icon turn white, with a matching gradient and shadow. It is a display layer only — **nothing is written back to bookmarks**, and sidebar folders keep their normal look. Can be switched off in Settings → Layout.
+
+![Folder fill colour](docs/screenshots/15-folder-tint.png)
+
+#### 6. Optional clock and date *(above the greeting)*
+
+Off by default. Enable any combination in Settings → Layout: current time, 24/12-hour format, month-day, weekday, Chinese lunar date. Two-line layout: large time + `Dec 14 · Monday · lunar date`; the lunar date comes from the browser's built-in Chinese calendar.
+
+![Clock and date](docs/screenshots/14-clock-date.png)
+
+![Time and date switches](docs/screenshots/17-layout-settings.png)
+
+#### 7. Quick links: drag to reorder + automatic icon fallback
+
+- Drag any shortcut to swap positions; the order is remembered
+- Real site favicons are used when available; otherwise the site name is rendered as a text avatar (first 2 CJK chars, or initials), with an auto-sized, auto-coloured badge so white text stays readable
+- 56px white circle + 30px icon, single-line truncated labels; internal browser pages are filtered out, so "new tab" no longer shows up
+
+![Quick links](docs/screenshots/16-quicklinks.png)
+
+#### 8. Quick-links layout: 1 row or 2 rows of 10
+
+Settings → Quick links → **Layout**: 1 row (10 items) / 2 rows (10 per row). In 2-row mode up to 20 sites are shown on a 10-column grid; with fewer sites the grid centres itself instead of leaving empty placeholders.
+
+![Quick links layout setting](docs/screenshots/18-quicklinks-layout.png)
 
 ### Installation (developer mode)
 

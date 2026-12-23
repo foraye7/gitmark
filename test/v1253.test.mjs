@@ -236,14 +236,13 @@ async function main() {
     const container = document.getElementById('quick-links');
     if (!container) return { error: 'no-container' };
     // 以「写入设置 -> 存储监听触发重渲染」的方式确定性地切到 2 排布局
-    // 写入并读回确认（headless 下 sync 存储偶发丢写，最多重试 6 次）
-    for (let i = 0; i < 6; i++) {
+    // headless 下 sync 存储偶发丢写：以「页面真的切到 2 排」为准轮询重试
+    for (let i = 0; i < 8; i++) {
       await new Promise(r => chrome.storage.sync.set({ quickLinksLayout: '2x10' }, r));
-      await new Promise(r => setTimeout(r, 350));
-      const v = (await chrome.storage.sync.get({ quickLinksLayout: 'none' })).quickLinksLayout;
-      if (v === '2x10') break;
+      await new Promise(r => setTimeout(r, 500));
+      if (container.classList.contains('tm-ql-two-rows')) break;
     }
-    await new Promise(r => setTimeout(r, 2200));
+    await new Promise(r => setTimeout(r, 1500));
     const items = [...container.querySelectorAll('.quick-link-item-container')];
     out.count = items.length;
     out.twoRows = container.classList.contains('tm-ql-two-rows');

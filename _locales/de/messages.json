@@ -1021,4 +1021,17 @@
     "timeFormatLabel": {
         "message": "Zeitformat"
     }
+,
+    "addToQuickLinks": {
+        "message": "Zu Schnellzugriffen hinzufügen"
+    },
+    "addedToQuickLinks": {
+        "message": "Zu Schnellzugriffen hinzugefügt"
+    },
+    "removedFromQuickLinks": {
+        "message": "Aus Schnellzugriffen entfernt"
+    },
+    "quickLinkUpdated": {
+        "message": "Schnellzugriff aktualisiert"
+    }
 }

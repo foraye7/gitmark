@@ -21,6 +21,88 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  // [v1.257] 推荐网站：用户手动添加的站点（书签右键「添加到推荐网站」）+ 全新安装默认推荐
+  const CUSTOM_QUICK_LINKS_KEY = 'tmCustomQuickLinks';
+  const QUICK_LINKS_SEEDED_KEY = 'tmQuickLinksSeeded';
+  const DEFAULT_QUICK_LINKS = [
+    { name: '牛马工具社', url: 'https://nmtool.top', icon: 'images/nmtool-avatar.png' },
+    { name: 'Loomy AI工作搭子', url: 'https://loomy.cgref.cn/nmtool' }
+  ];
+  const DEFAULT_NMTOOL_ICON = 'images/nmtool-avatar.png';
+
+  function normalizeQuickUrl(raw) {
+    const value = String(raw || '').trim();
+    if (!value) return '';
+    try { return new URL(value).href; } catch (error) { return value; }
+  }
+
+  function getCustomQuickLinks() {
+    return new Promise((resolve) => {
+      chrome.storage.sync.get({ [CUSTOM_QUICK_LINKS_KEY]: [] }, (result) => {
+        const list = result[CUSTOM_QUICK_LINKS_KEY];
+        resolve(Array.isArray(list) ? list : []);
+      });
+    });
+  }
+
+  function setCustomQuickLinks(list) {
+    return new Promise((resolve) => {
+      chrome.storage.sync.set({ [CUSTOM_QUICK_LINKS_KEY]: list }, resolve);
+    });
+  }
+
+  // 首次安装且没有任何推荐网站痕迹时写入默认推荐；老用户只补标记，不打扰
+  async function ensureSeededQuickLinks() {
+    const state = await new Promise((resolve) => {
+      chrome.storage.sync.get([QUICK_LINKS_SEEDED_KEY, CUSTOM_QUICK_LINKS_KEY, 'quickLinkOrder'], resolve);
+    });
+    if (state[QUICK_LINKS_SEEDED_KEY]) {
+      // 已播种过：为已存在的默认「牛马工具社」补上内置头像（老标记升级，不影响用户自行编辑过的条目）
+      const list = state[CUSTOM_QUICK_LINKS_KEY];
+      if (Array.isArray(list) && list.length) {
+        let changed = false;
+        const next = list.map((item) => {
+          if (item && !item.icon && normalizeQuickUrl(item.url) === normalizeQuickUrl('https://nmtool.top')) {
+            changed = true;
+            return { ...item, icon: DEFAULT_NMTOOL_ICON };
+          }
+          return item;
+        });
+        if (changed) await setCustomQuickLinks(next);
+      }
+      return;
+    }
+    const hasCustom = Array.isArray(state[CUSTOM_QUICK_LINKS_KEY]) && state[CUSTOM_QUICK_LINKS_KEY].length > 0;
+    const hasOrder = Array.isArray(state.quickLinkOrder) && state.quickLinkOrder.length > 0;
+    if (!hasCustom && !hasOrder) {
+      await setCustomQuickLinks(DEFAULT_QUICK_LINKS.map((item) => (
+        item.icon ? { name: item.name, url: item.url, icon: item.icon } : { name: item.name, url: item.url }
+      )));
+    }
+    await new Promise((resolve) => chrome.storage.sync.set({ [QUICK_LINKS_SEEDED_KEY]: true }, resolve));
+  }
+
+  async function buildCustomShortcuts() {
+    const list = await getCustomQuickLinks();
+    const out = [];
+    const seen = new Set();
+    list.forEach((item) => {
+      if (!item || !item.url || tmIsInternalUrl(item.url)) return;
+      const norm = normalizeQuickUrl(item.url);
+      if (!norm || seen.has(norm)) return;
+      seen.add(norm);
+      const hasBuiltInLogo = !!item.icon;
+      out.push({
+        name: item.name || getSiteName('', item.url),
+        url: item.url,
+        favicon: hasBuiltInLogo ? chrome.runtime.getURL(item.icon) : faviconURL(item.url),
+        logo: hasBuiltInLogo,
+        custom: true
+      });
+    });
+    return out;
+  }
+
   // [v1.253] 固定网站 + 自定义排序
   function getQuickLinkOrder() {
     return new Promise((resolve) => {
@@ -286,7 +368,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 重新获取更新后的黑名单
     const updatedBlacklist = await getBlacklist();
-    
+    // [v1.257] 手动添加 / 默认推荐 永远排在最前
+    const customShortcuts = await buildCustomShortcuts();
+
     const oneMonthAgo = new Date();
     oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
 
@@ -297,11 +381,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }, function (historyItems) {
       const sortedHistory = sortHistoryItems(historyItems);
       const uniqueDomains = new Set();
+      const seenUrls = new Set();
       const allShortcuts = [];
+
+      customShortcuts.forEach((site) => {
+        try { uniqueDomains.add(new URL(site.url).hostname); } catch (error) { /* ignore */ }
+        seenUrls.add(normalizeQuickUrl(site.url));
+        if (allShortcuts.length < maxDisplay) allShortcuts.push(site);
+      });
 
       // 按近一个月的访问记录生成推荐站点
       for (const item of sortedHistory) {
         if (tmIsInternalUrl(item.url)) continue;
+        if (seenUrls.has(normalizeQuickUrl(item.url))) continue;
         const domain = new URL(item.url).hostname;
         if (!uniqueDomains.has(domain) && allShortcuts.length < maxDisplay && !updatedBlacklist.includes(domain)) {
           uniqueDomains.add(domain);
@@ -327,7 +419,8 @@ document.addEventListener('DOMContentLoaded', function () {
     
     // 重新获取更新后的黑名单
     const updatedBlacklist = await getBlacklist();
-    
+    const customShortcuts = await buildCustomShortcuts();
+
     const oneMonthAgo = new Date();
     oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
 
@@ -338,10 +431,18 @@ document.addEventListener('DOMContentLoaded', function () {
     }, function (historyItems) {
       const sortedHistory = sortHistoryItems(historyItems);
       const uniqueDomains = new Set();
+      const seenUrls = new Set();
       const allShortcuts = [];
+
+      customShortcuts.forEach((site) => {
+        try { uniqueDomains.add(new URL(site.url).hostname); } catch (error) { /* ignore */ }
+        seenUrls.add(normalizeQuickUrl(site.url));
+        if (allShortcuts.length < maxDisplay) allShortcuts.push(site);
+      });
 
       for (const item of sortedHistory) {
         if (tmIsInternalUrl(item.url)) continue;
+        if (seenUrls.has(normalizeQuickUrl(item.url))) continue;
         const domain = new URL(item.url).hostname;
         if (!uniqueDomains.has(domain) && allShortcuts.length < maxDisplay && !updatedBlacklist.includes(domain)) {
           uniqueDomains.add(domain);
@@ -513,10 +614,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // [v1.253] 优先显示站点 favicon；加载失败时用网站名文字填充
       const img = document.createElement('img');
-      img.className = 'tm-quick-favicon';
+      img.className = 'tm-quick-favicon' + (site.logo ? ' tm-custom-logo' : '');
       img.src = site.favicon;
       img.alt = `${site.name} Favicon`;
       img.loading = 'lazy';
+      if (site.logo) img.draggable = false;
 
       const letterIcon = document.createElement('span');
       letterIcon.className = 'tm-letter-favicon';
@@ -700,6 +802,80 @@ document.addEventListener('DOMContentLoaded', function () {
     }, 0);
   }
 
+  // [v1.257] 把站点添加到推荐网站第一位（供书签右键菜单调用）
+  async function addQuickLinkToFront(name, url) {
+    const href = normalizeQuickUrl(url);
+    if (!href || tmIsInternalUrl(href)) return false;
+
+    const list = await getCustomQuickLinks();
+    const idx = list.findIndex((item) => normalizeQuickUrl(item.url) === href);
+    let entry;
+    if (idx >= 0) {
+      entry = list.splice(idx, 1)[0];
+    } else {
+      entry = { name: (name || '').trim() || getSiteName('', href), url };
+    }
+    if (name && String(name).trim()) entry.name = String(name).trim();
+    entry.url = String(url || href).trim() || href;
+    list.unshift(entry);
+    await setCustomQuickLinks(list);
+
+    // 当前界面顺序里把该站点提到第一个
+    const domOrder = [...document.querySelectorAll('#quick-links .quick-link-item-container')]
+      .map((el) => el.dataset.url);
+    const savedOrder = await getQuickLinkOrder();
+    const base = domOrder.length ? domOrder : savedOrder;
+    const nextOrder = [entry.url, ...base.filter((u) => normalizeQuickUrl(u) !== href)];
+    await new Promise((resolve) => chrome.storage.sync.set({ quickLinkOrder: nextOrder }, resolve));
+
+    invalidateQuickLinksCache();
+    await generateQuickLinks();
+    showToast(chrome.i18n.getMessage('addedToQuickLinks') || '已添加到推荐网站');
+    return true;
+  }
+
+  window.tmAddQuickLink = addQuickLinkToFront;
+
+  async function removeCustomQuickLink(url) {
+    const href = normalizeQuickUrl(url);
+    const list = await getCustomQuickLinks();
+    await setCustomQuickLinks(list.filter((item) => normalizeQuickUrl(item.url) !== href));
+    const order = await getQuickLinkOrder();
+    await new Promise((resolve) => chrome.storage.sync.set({
+      quickLinkOrder: (order || []).filter((u) => normalizeQuickUrl(u) !== href)
+    }, resolve));
+  }
+
+  async function persistQuickLinkEdit(site, newName, newUrl) {
+    const newHref = normalizeQuickUrl(newUrl);
+    if (!newHref || tmIsInternalUrl(newHref)) return;
+    const oldHref = normalizeQuickUrl(site.url);
+    const list = await getCustomQuickLinks();
+    const idx = list.findIndex((item) => normalizeQuickUrl(item.url) === oldHref);
+    if (idx >= 0) {
+      list[idx] = { ...list[idx], name: newName, url: newUrl };
+    } else {
+      list.unshift({ name: newName, url: newUrl, prevUrl: site.url });
+    }
+    await setCustomQuickLinks(list);
+
+    // 历史推荐项被改名/改址后屏蔽旧站点，避免同站重复出现
+    if (idx < 0 && !site.custom) {
+      try { await addToBlacklist(new URL(site.url).hostname); } catch (error) { /* ignore */ }
+    }
+
+    const order = await getQuickLinkOrder();
+    const nextOrder = [newUrl, ...(order || []).filter((u) => {
+      const h = normalizeQuickUrl(u);
+      return h !== oldHref && h !== newHref;
+    })];
+    await new Promise((resolve) => chrome.storage.sync.set({ quickLinkOrder: nextOrder }, resolve));
+
+    invalidateQuickLinksCache();
+    await generateQuickLinks();
+    showToast(chrome.i18n.getMessage('quickLinkUpdated') || '已更新推荐网站');
+  }
+
   // 编辑快捷链接
   function editQuickLink(site) {
     const editDialog = document.getElementById('edit-dialog');
@@ -720,14 +896,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const newUrl = editUrlInput.value.trim();
 
       if (newName && newUrl) {
-        const oldUrl = site.url;
-        const updatedSite = {
-          name: newName,
-          url: newUrl,
-          favicon: faviconURL(newUrl),
-          fixed: true
-        };
-        updateFixedShortcut(updatedSite, oldUrl);
+        persistQuickLinkEdit(site, newName, newUrl);
         editDialog.style.display = 'none';
       }
     };
@@ -810,7 +979,21 @@ document.addEventListener('DOMContentLoaded', function () {
       if (quickLinkToDelete) {
         const domain = new URL(quickLinkToDelete.url).hostname;
         console.log('Deleting domain:', domain);
-        
+
+        // [v1.257] 手动添加 / 默认推荐的站点：从自定义列表移除即可（不拉黑域名，免得以后浏览又冒出来）
+        if (quickLinkToDelete.custom) {
+          removeCustomQuickLink(quickLinkToDelete.url).then(() => {
+            invalidateQuickLinksCache();
+            generateQuickLinks();
+            showToast(chrome.i18n.getMessage('removedFromQuickLinks') || '已从推荐网站移除');
+            confirmDialog.style.display = 'none';
+            if (confirmMessage) confirmMessage.style.display = 'block';
+            if (confirmDeleteQuickLinkMessage) confirmDeleteQuickLinkMessage.style.display = 'none';
+            quickLinkToDelete = null;
+          });
+          return;
+        }
+
         addToBlacklist(domain).then((added) => {
           console.log('Domain added to blacklist:', added);
           if (added) {
@@ -1041,7 +1224,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // [v1.253] 布局 / 排序 / 固定状态变化时即时重渲染
   chrome.storage.onChanged.addListener((changes, namespace) => {
     if (namespace !== 'sync') return;
-    if (changes.quickLinksLayout || changes.quickLinkOrder) {
+    if (changes.quickLinksLayout || changes.quickLinkOrder || changes[CUSTOM_QUICK_LINKS_KEY]) {
       invalidateQuickLinksCache();
       generateQuickLinks();
     }
@@ -1052,11 +1235,11 @@ document.addEventListener('DOMContentLoaded', function () {
     return generateQuickLinks();
   };
 
-  // 初始化
-  generateQuickLinks();
-
-  // 加载缓存
-  quickLinksCache.load();
+  // 初始化：全新安装先写入默认推荐网站，再从缓存/历史渲染
+  ensureSeededQuickLinks().then(() => {
+    quickLinksCache.load();
+    generateQuickLinks();
+  });
 
   // 定义主页路径模式
   const MAIN_PAGE_PATTERNS = {

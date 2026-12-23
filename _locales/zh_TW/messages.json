@@ -1104,4 +1104,17 @@
     "timeFormatLabel": {
         "message": "時間格式"
     }
+,
+    "addToQuickLinks": {
+        "message": "加入推薦網站"
+    },
+    "addedToQuickLinks": {
+        "message": "已加入推薦網站"
+    },
+    "removedFromQuickLinks": {
+        "message": "已從推薦網站移除"
+    },
+    "quickLinkUpdated": {
+        "message": "已更新推薦網站"
+    }
 }

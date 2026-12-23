@@ -82,7 +82,7 @@ async function main() {
     };
   })()`);
   check('manifest 名称改为 GitMark', brand.manifestName && brand.manifestName.includes('GitMark'), brand.manifestName);
-  check('manifest 版本为 1.256', brand.version === '1.256', brand.version);
+  check('manifest 版本为 1.257', brand.version === '1.257', brand.version);
   check('侧栏标题改为 GitMark', brand.sidebarTitle === 'GitMark', brand.sidebarTitle);
   check('侧栏 logo 换成提供的 GitMark 图标', (brand.sidebarLogoSrc || '').includes('gitmark-icon'), brand.sidebarLogoSrc);
   check('欢迎语默认称呼为 GitMark', brand.welcome.includes('GitMark'), brand.welcome);
@@ -130,7 +130,7 @@ async function main() {
       hasCleanupTab: !!document.querySelector('[data-tab="bookmark-management"]')
     };
   })()`);
-  check('关于页版本号正确显示', /1\.256/.test(about.versionText), about.versionText);
+  check('关于页版本号正确显示', /1\.257/.test(about.versionText), about.versionText);
   check('关于页 logo 换成完整 GitMark 字标', (about.logoImg || '').includes('gitmark-logo'), about.logoImg);
   check('关于页删除了 Twitter/邮箱/反馈/官网等外链',
     !about.hasTwitterText && !about.hasEmail && !about.hasOfficial, about);

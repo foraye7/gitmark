@@ -1136,4 +1136,17 @@
     "timeFormatLabel": {
         "message": "时间制式"
     }
+,
+    "addToQuickLinks": {
+        "message": "添加到推荐网站"
+    },
+    "addedToQuickLinks": {
+        "message": "已添加到推荐网站"
+    },
+    "removedFromQuickLinks": {
+        "message": "已从推荐网站移除"
+    },
+    "quickLinkUpdated": {
+        "message": "已更新推荐网站"
+    }
 }

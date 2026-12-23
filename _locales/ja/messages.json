@@ -1032,4 +1032,17 @@
     "timeFormatLabel": {
         "message": "時刻形式"
     }
+,
+    "addToQuickLinks": {
+        "message": "クイックリンクに追加"
+    },
+    "addedToQuickLinks": {
+        "message": "クイックリンクに追加しました"
+    },
+    "removedFromQuickLinks": {
+        "message": "クイックリンクから削除しました"
+    },
+    "quickLinkUpdated": {
+        "message": "クイックリンクを更新しました"
+    }
 }

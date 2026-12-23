@@ -993,4 +993,17 @@
     "timeFormatLabel": {
         "message": "Formato de hora"
     }
+,
+    "addToQuickLinks": {
+        "message": "Añadir a accesos rápidos"
+    },
+    "addedToQuickLinks": {
+        "message": "Añadido a accesos rápidos"
+    },
+    "removedFromQuickLinks": {
+        "message": "Quitado de accesos rápidos"
+    },
+    "quickLinkUpdated": {
+        "message": "Acceso rápido actualizado"
+    }
 }

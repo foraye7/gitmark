@@ -1121,4 +1121,17 @@
     "timeFormatLabel": {
         "message": "Time format"
     }
+,
+    "addToQuickLinks": {
+        "message": "Add to Quick Links"
+    },
+    "addedToQuickLinks": {
+        "message": "Added to Quick Links"
+    },
+    "removedFromQuickLinks": {
+        "message": "Removed from Quick Links"
+    },
+    "quickLinkUpdated": {
+        "message": "Quick link updated"
+    }
 }

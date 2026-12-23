@@ -3328,3 +3328,11 @@ body.tm-dragging {
   opacity: 0.65;
   white-space: nowrap;
 }
+
+/* [v1.257] 推荐网站内置头像（如默认「牛马工具社」）：铺满 56px 圆形底座 */
+.quick-link-item img.tm-quick-favicon.tm-custom-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+}

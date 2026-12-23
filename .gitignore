@@ -4,3 +4,4 @@ test/.favicon-cache/
 test/shots/
 .DS_Store
 Thumbs.db
+*.miora

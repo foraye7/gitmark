@@ -288,6 +288,18 @@ function createContextMenu() {
         openMoveToFolderDialog(currentBookmark);
       }
     },
+    // [v1.257] 右键书签 → 添加到「推荐网站」（默认排到第一个位置）
+    {
+      text: getLocalizedMessage('addToQuickLinks'),
+      icon: 'add_circle',
+      className: 'tm-menu-item-add-quicklink',
+      action: () => {
+        if (!currentBookmark || !currentBookmark.url) return;
+        if (typeof window.tmAddQuickLink === 'function') {
+          window.tmAddQuickLink(currentBookmark.title || '', currentBookmark.url);
+        }
+      }
+    },
     { 
       text: getLocalizedMessage('deleteQuickLink'), 
       icon: 'delete', 
@@ -331,7 +343,7 @@ function createContextMenu() {
 
   menuItems.forEach((item, index) => {
     // 在特定位置添加分隔线
-    if (index === 3 || index === 5) {
+    if (index === 3 || index === 6) {
       const divider = document.createElement('div');
       divider.className = 'custom-context-menu-divider';
       menu.appendChild(divider);

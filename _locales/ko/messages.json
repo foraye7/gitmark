@@ -1032,4 +1032,17 @@
     "timeFormatLabel": {
         "message": "시간 형식"
     }
+,
+    "addToQuickLinks": {
+        "message": "빠른 링크에 추가"
+    },
+    "addedToQuickLinks": {
+        "message": "빠른 링크에 추가되었습니다"
+    },
+    "removedFromQuickLinks": {
+        "message": "빠른 링크에서 제거되었습니다"
+    },
+    "quickLinkUpdated": {
+        "message": "빠른 링크가 업데이트되었습니다"
+    }
 }

@@ -53,7 +53,7 @@ GitMark 是基于 **Alanrk/TabMark-Bookmark-New-Tab** 的二次开发（二创�
 
 ### 四、GitMark 新增的功能
 
-只列真正新增的能力，不含改名、换配色这类界面调整。
+只列真正新增的能力。
 
 #### 1. 侧栏书签搜索
 
